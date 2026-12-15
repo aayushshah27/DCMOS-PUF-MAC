@@ -1,0 +1,60 @@
+[
+  {
+    "architecture": "CRO",
+    "build_id": "delay_model_v1",
+    "source": "simulation",
+    "boards": 2,
+    "samples": 1024,
+    "baseline_samples": 512,
+    "full_mask_samples": 870,
+    "overflow_samples": 0,
+    "reliability_percent": 97.265625,
+    "reliability_by_condition": {
+      "synthetic_env_2": 97.265625
+    },
+    "matched_repeats": 512,
+    "repeats_missing_baseline": 0,
+    "uniqueness_percent": 65.234375,
+    "matched_board_pairs": [
+      {
+        "boards": [
+          "sim0",
+          "sim1"
+        ],
+        "matched_challenges": 256,
+        "hd_percent": 65.234375
+      }
+    ],
+    "uniformity_percent": 52.24609375,
+    "note": "Hardware inter-device uniqueness requires different physical boards, same bitstream. Simulation labels denote artificial devices only. Invalid bits remain in raw metrics; report valid coverage separately. Inspect missing/mismatched challenge coverage."
+  },
+  {
+    "architecture": "RO",
+    "build_id": "delay_model_v1",
+    "source": "simulation",
+    "boards": 2,
+    "samples": 1024,
+    "baseline_samples": 512,
+    "full_mask_samples": 821,
+    "overflow_samples": 0,
+    "reliability_percent": 96.1181640625,
+    "reliability_by_condition": {
+      "synthetic_env_2": 96.1181640625
+    },
+    "matched_repeats": 512,
+    "repeats_missing_baseline": 0,
+    "uniqueness_percent": 47.802734375,
+    "matched_board_pairs": [
+      {
+        "boards": [
+          "sim0",
+          "sim1"
+        ],
+        "matched_challenges": 256,
+        "hd_percent": 47.802734375
+      }
+    ],
+    "uniformity_percent": 47.08251953125,
+    "note": "Hardware inter-device uniqueness requires different physical boards, same bitstream. Simulation labels denote artificial devices only. Invalid bits remain in raw metrics; report valid coverage separately. Inspect missing/mismatched challenge coverage."
+  }
+]

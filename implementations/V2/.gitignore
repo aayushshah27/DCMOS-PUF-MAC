@@ -1,0 +1,8 @@
+build/
+.Xil/
+*.jou
+*.log
+*.str
+vivado*.backup.*
+*.dcp
+*.bit

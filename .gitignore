@@ -1,0 +1,28 @@
+# FPGA generated files
+*.bit
+*.bin
+*.mcs
+*.ltx
+*.dcp
+*.xsa
+
+# Vivado generated directories and logs
+.Xil/
+.cache/
+.hw/
+.ip_user_files/
+*.jou
+*.str
+vivado*.log
+vivado*.jou
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+**/logs/
