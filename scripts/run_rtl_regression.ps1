@@ -144,7 +144,15 @@ Invoke-RegressionTest `
     -Top "mac_puf_array_v2_100inst_tb" `
     -Sources ($ArrayRTL + @("simulation/v2/mac_puf_array_v2_100inst_tb.v")) `
     -Output "simulation/v2/mac_puf_array_100_regression.out"
-
+# 11. V2 MAC-PUF challenge verification
+Invoke-RegressionTest `
+    -Name "V2 MAC-PUF Challenge Verification" `
+    -Top "mac_puf_top_v2_challenge_tb" `
+    -Sources @(
+        "rtl/v2/mac_puf_top_v2.v",
+        "simulation/v2/mac_puf_top_v2_challenge_tb.v"
+    ) `
+    -Output "simulation/v2/mac_puf_top_v2_challenge_regression.out"
 # Final report
 Write-Host ""
 Write-Host "========================================"
