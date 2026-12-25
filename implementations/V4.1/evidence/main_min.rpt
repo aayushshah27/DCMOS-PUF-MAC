@@ -1,0 +1,293 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Thu Dec 24 16:50:48 2026
+| Host         : [host] running 64-bit major release  (build 9200)
+| Command      : report_timing -from [get_clocks -of_objects {core/lanes/gen_mac[0].u_mac/shadow_acc_reg[0]/C}] -to [get_clocks -of_objects {core/lanes/gen_mac[0].u_mac/shadow_acc_reg[0]/C}] -delay_type min -max_paths 5 -path_type full_clock_expanded -file release/main_min.rpt
+| Design       : pynq_mac
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.053ns  (arrival time - required time)
+  Source:                 system_i/mac_io/U0/AXI_LITE_IPIF_I/I_SLAVE_ATTACHMENT/s_axi_rdata_i_reg[27]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clocks_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][27]_srl32/D
+                            (rising edge-triggered cell SRLC32E clocked by clk_out1_system_clocks_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_system_clocks_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_system_clocks_0 rise@0.000ns - clk_out1_system_clocks_0 rise@0.000ns)
+  Data Path Delay:        0.251ns  (logic 0.141ns (56.174%)  route 0.110ns (43.826%))
+  Logic Levels:           0
+  Clock Path Skew:        0.015ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.210ns
+    Source Clock Delay      (SCD):    0.913ns
+    Clock Pessimism Removal (CPR):    0.282ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clocks_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.026     0.336 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.672     1.008    system_i/clocks/inst/clk_in1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.395    -0.387 r  system_i/clocks/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696     0.310    system_i/clocks/inst/clk_out1_system_clocks_0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.026     0.336 r  system_i/clocks/inst/clkout1_buf/O
+                         net (fo=1276, routed)        0.577     0.913    system_i/mac_io/U0/AXI_LITE_IPIF_I/I_SLAVE_ATTACHMENT/S_AXI_ACLK
+    SLICE_X31Y97         FDRE                                         r  system_i/mac_io/U0/AXI_LITE_IPIF_I/I_SLAVE_ATTACHMENT/s_axi_rdata_i_reg[27]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y97         FDRE (Prop_fdre_C_Q)         0.141     1.054 r  system_i/mac_io/U0/AXI_LITE_IPIF_I/I_SLAVE_ATTACHMENT/s_axi_rdata_i_reg[27]/Q
+                         net (fo=1, routed)           0.110     1.164    system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/din[27]
+    SLICE_X30Y96         SRLC32E                                      r  system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][27]_srl32/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clocks_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.029     0.366 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.945     1.311    system_i/clocks/inst/clk_in1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.726    -0.415 r  system_i/clocks/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752     0.337    system_i/clocks/inst/clk_out1_system_clocks_0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.029     0.366 r  system_i/clocks/inst/clkout1_buf/O
+                         net (fo=1276, routed)        0.844     1.210    system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/clk
+    SLICE_X30Y96         SRLC32E                                      r  system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][27]_srl32/CLK
+                         clock pessimism             -0.282     0.928    <hidden>
+    SLICE_X30Y96         SRLC32E (Hold_srlc32e_CLK_D)
+                                                      0.183     1.111    system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][27]_srl32
+  -------------------------------------------------------------------
+                         required time                         -1.111    <hidden>
+                         arrival time                           1.164    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.053    <hidden>
+
+Slack (MET) :             0.062ns  (arrival time - required time)
+  Source:                 system_i/mac_io/U0/gpio_core_1/Dual.gpio_Data_Out_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clocks_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system_i/mac_io/U0/gpio_core_1/Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg[2]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clocks_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_system_clocks_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_system_clocks_0 rise@0.000ns - clk_out1_system_clocks_0 rise@0.000ns)
+  Data Path Delay:        0.321ns  (logic 0.141ns (43.873%)  route 0.180ns (56.127%))
+  Logic Levels:           0
+  Clock Path Skew:        0.184ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.211ns
+    Source Clock Delay      (SCD):    0.992ns
+    Clock Pessimism Removal (CPR):    0.035ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clocks_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.026     0.336 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.672     1.008    system_i/clocks/inst/clk_in1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.395    -0.387 r  system_i/clocks/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696     0.310    system_i/clocks/inst/clk_out1_system_clocks_0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.026     0.336 r  system_i/clocks/inst/clkout1_buf/O
+                         net (fo=1276, routed)        0.656     0.992    system_i/mac_io/U0/gpio_core_1/Clk
+    SLICE_X27Y100        FDRE                                         r  system_i/mac_io/U0/gpio_core_1/Dual.gpio_Data_Out_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X27Y100        FDRE (Prop_fdre_C_Q)         0.141     1.133 r  system_i/mac_io/U0/gpio_core_1/Dual.gpio_Data_Out_reg[2]/Q
+                         net (fo=1, routed)           0.180     1.313    system_i/mac_io/U0/gpio_core_1/Dual.gpio_Data_Out_reg_n_0_[2]
+    SLICE_X28Y99         FDRE                                         r  system_i/mac_io/U0/gpio_core_1/Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clocks_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.029     0.366 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.945     1.311    system_i/clocks/inst/clk_in1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.726    -0.415 r  system_i/clocks/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752     0.337    system_i/clocks/inst/clk_out1_system_clocks_0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.029     0.366 r  system_i/clocks/inst/clkout1_buf/O
+                         net (fo=1276, routed)        0.845     1.211    system_i/mac_io/U0/gpio_core_1/Clk
+    SLICE_X28Y99         FDRE                                         r  system_i/mac_io/U0/gpio_core_1/Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg[2]/C
+                         clock pessimism             -0.035     1.176    <hidden>
+    SLICE_X28Y99         FDRE (Hold_fdre_C_D)         0.075     1.251    system_i/mac_io/U0/gpio_core_1/Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg[2]
+  -------------------------------------------------------------------
+                         required time                         -1.251    <hidden>
+                         arrival time                           1.313    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.062    <hidden>
+
+Slack (MET) :             0.067ns  (arrival time - required time)
+  Source:                 system_i/mac_io/U0/AXI_LITE_IPIF_I/I_SLAVE_ATTACHMENT/s_axi_rdata_i_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clocks_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][0]_srl32/D
+                            (rising edge-triggered cell SRLC32E clocked by clk_out1_system_clocks_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_system_clocks_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_system_clocks_0 rise@0.000ns - clk_out1_system_clocks_0 rise@0.000ns)
+  Data Path Delay:        0.197ns  (logic 0.141ns (71.611%)  route 0.056ns (28.389%))
+  Logic Levels:           0
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.189ns
+    Source Clock Delay      (SCD):    0.892ns
+    Clock Pessimism Removal (CPR):    0.284ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clocks_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.026     0.336 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.672     1.008    system_i/clocks/inst/clk_in1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.395    -0.387 r  system_i/clocks/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696     0.310    system_i/clocks/inst/clk_out1_system_clocks_0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.026     0.336 r  system_i/clocks/inst/clkout1_buf/O
+                         net (fo=1276, routed)        0.556     0.892    system_i/mac_io/U0/AXI_LITE_IPIF_I/I_SLAVE_ATTACHMENT/S_AXI_ACLK
+    SLICE_X35Y89         FDRE                                         r  system_i/mac_io/U0/AXI_LITE_IPIF_I/I_SLAVE_ATTACHMENT/s_axi_rdata_i_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X35Y89         FDRE (Prop_fdre_C_Q)         0.141     1.033 r  system_i/mac_io/U0/AXI_LITE_IPIF_I/I_SLAVE_ATTACHMENT/s_axi_rdata_i_reg[0]/Q
+                         net (fo=1, routed)           0.056     1.088    system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/din[0]
+    SLICE_X34Y89         SRLC32E                                      r  system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][0]_srl32/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clocks_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.029     0.366 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.945     1.311    system_i/clocks/inst/clk_in1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.726    -0.415 r  system_i/clocks/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752     0.337    system_i/clocks/inst/clk_out1_system_clocks_0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.029     0.366 r  system_i/clocks/inst/clkout1_buf/O
+                         net (fo=1276, routed)        0.823     1.189    system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/clk
+    SLICE_X34Y89         SRLC32E                                      r  system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][0]_srl32/CLK
+                         clock pessimism             -0.284     0.905    <hidden>
+    SLICE_X34Y89         SRLC32E (Hold_srlc32e_CLK_D)
+                                                      0.117     1.022    system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][0]_srl32
+  -------------------------------------------------------------------
+                         required time                         -1.022    <hidden>
+                         arrival time                           1.088    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.067    <hidden>
+
+Slack (MET) :             0.070ns  (arrival time - required time)
+  Source:                 system_i/mac_io/U0/gpio_core_1/Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg[10]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clocks_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system_i/mac_io/U0/ip2bus_data_i_D1_reg[10]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clocks_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_system_clocks_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_system_clocks_0 rise@0.000ns - clk_out1_system_clocks_0 rise@0.000ns)
+  Data Path Delay:        0.342ns  (logic 0.227ns (66.322%)  route 0.115ns (33.678%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.181ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.211ns
+    Source Clock Delay      (SCD):    0.995ns
+    Clock Pessimism Removal (CPR):    0.035ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clocks_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.026     0.336 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.672     1.008    system_i/clocks/inst/clk_in1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.395    -0.387 r  system_i/clocks/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696     0.310    system_i/clocks/inst/clk_out1_system_clocks_0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.026     0.336 r  system_i/clocks/inst/clkout1_buf/O
+                         net (fo=1276, routed)        0.659     0.995    system_i/mac_io/U0/gpio_core_1/Clk
+    SLICE_X28Y101        FDRE                                         r  system_i/mac_io/U0/gpio_core_1/Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg[10]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y101        FDRE (Prop_fdre_C_Q)         0.128     1.123 r  system_i/mac_io/U0/gpio_core_1/Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg[10]/Q
+                         net (fo=1, routed)           0.115     1.238    system_i/mac_io/U0/gpio_core_1/Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg
+    SLICE_X29Y99         LUT6 (Prop_lut6_I5_O)        0.099     1.337 r  system_i/mac_io/U0/gpio_core_1/GPIO_DBus[10]_INST_0/O
+                         net (fo=1, routed)           0.000     1.337    system_i/mac_io/U0/ip2bus_data[10]
+    SLICE_X29Y99         FDRE                                         r  system_i/mac_io/U0/ip2bus_data_i_D1_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clocks_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.029     0.366 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.945     1.311    system_i/clocks/inst/clk_in1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.726    -0.415 r  system_i/clocks/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752     0.337    system_i/clocks/inst/clk_out1_system_clocks_0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.029     0.366 r  system_i/clocks/inst/clkout1_buf/O
+                         net (fo=1276, routed)        0.845     1.211    system_i/mac_io/U0/s_axi_aclk
+    SLICE_X29Y99         FDRE                                         r  system_i/mac_io/U0/ip2bus_data_i_D1_reg[10]/C
+                         clock pessimism             -0.035     1.176    <hidden>
+    SLICE_X29Y99         FDRE (Hold_fdre_C_D)         0.091     1.267    system_i/mac_io/U0/ip2bus_data_i_D1_reg[10]
+  -------------------------------------------------------------------
+                         required time                         -1.267    <hidden>
+                         arrival time                           1.337    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.070    <hidden>
+
+Slack (MET) :             0.096ns  (arrival time - required time)
+  Source:                 system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[10]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clocks_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][18]_srl4/D
+                            (rising edge-triggered cell SRL16E clocked by clk_out1_system_clocks_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_system_clocks_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_system_clocks_0 rise@0.000ns - clk_out1_system_clocks_0 rise@0.000ns)
+  Data Path Delay:        0.385ns  (logic 0.164ns (42.633%)  route 0.221ns (57.367%))
+  Logic Levels:           0
+  Clock Path Skew:        0.180ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.210ns
+    Source Clock Delay      (SCD):    0.995ns
+    Clock Pessimism Removal (CPR):    0.035ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clocks_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.026     0.336 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.672     1.008    system_i/clocks/inst/clk_in1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.395    -0.387 r  system_i/clocks/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.696     0.310    system_i/clocks/inst/clk_out1_system_clocks_0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.026     0.336 r  system_i/clocks/inst/clkout1_buf/O
+                         net (fo=1276, routed)        0.659     0.995    system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/clk
+    SLICE_X30Y101        FDRE                                         r  system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[10]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y101        FDRE (Prop_fdre_C_Q)         0.164     1.159 r  system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[10]/Q
+                         net (fo=1, routed)           0.221     1.380    system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/din[18]
+    SLICE_X26Y98         SRL16E                                       r  system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][18]_srl4/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clocks_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.029     0.366 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.945     1.311    system_i/clocks/inst/clk_in1
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.726    -0.415 r  system_i/clocks/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.752     0.337    system_i/clocks/inst/clk_out1_system_clocks_0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.029     0.366 r  system_i/clocks/inst/clkout1_buf/O
+                         net (fo=1276, routed)        0.844     1.210    system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/clk
+    SLICE_X26Y98         SRL16E                                       r  system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][18]_srl4/CLK
+                         clock pessimism             -0.035     1.175    <hidden>
+    SLICE_X26Y98         SRL16E (Hold_srl16e_CLK_D)
+                                                      0.109     1.284    system_i/lite/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][18]_srl4
+  -------------------------------------------------------------------
+                         required time                         -1.284    <hidden>
+                         arrival time                           1.380    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.096    <hidden>

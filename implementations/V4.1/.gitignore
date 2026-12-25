@@ -1,0 +1,11 @@
+/boards/
+/design/
+/release/
+/.Xil/
+/probe/n*_p*/
+*.vvp
+driver.trace
+*.backup.*
+/NA/
+*.wdb
+*.pb

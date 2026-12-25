@@ -1,0 +1,5 @@
+Command: write_bitstream -force pynq_mac.bit
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+22 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully

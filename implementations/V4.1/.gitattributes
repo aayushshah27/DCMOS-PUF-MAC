@@ -1,0 +1,3 @@
+# Preserve the exact baseline bytes, including report and RTL line endings.
+* -text
+*.zip binary

@@ -1,0 +1,64 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Thu Dec 24 16:50:40 2026
+| Host         : [host] running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file release/hierarchy.rpt
+| Design       : pynq_mac
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------------------------+----------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                   Instance                   |                             Module                             | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------------------------+----------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| pynq_mac                                     |                                                          (top) |        935 |        881 |       0 |   54 | 1517 |      0 |      0 |          0 |
+|   core                                       |                                                    mac_control |        473 |        473 |       0 |    0 |  663 |      0 |      0 |          0 |
+|     (core)                                   |                                                    mac_control |         81 |         81 |       0 |    0 |  459 |      0 |      0 |          0 |
+|     lanes                                    |                                               mac_puf_array_v4 |        392 |        392 |       0 |    0 |  204 |      0 |      0 |          0 |
+|       gen_mac[0].u_mac                       |                                              mac_puf_top_v4__1 |        104 |        104 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[0].u_mac)                   |                                              mac_puf_top_v4__1 |         11 |         11 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                  shared_sum__1 |         93 |         93 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[1].u_mac                       |                                              mac_puf_top_v4__2 |        104 |        104 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[1].u_mac)                   |                                              mac_puf_top_v4__2 |         11 |         11 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                  shared_sum__2 |         93 |         93 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[2].u_mac                       |                                              mac_puf_top_v4__3 |        104 |        104 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[2].u_mac)                   |                                              mac_puf_top_v4__3 |         11 |         11 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                  shared_sum__3 |         93 |         93 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[3].u_mac                       |                                                 mac_puf_top_v4 |        104 |        104 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[3].u_mac)                   |                                                 mac_puf_top_v4 |         11 |         11 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                     shared_sum |         93 |         93 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   system_i                                   |                                                         system |        463 |        409 |       0 |   54 |  854 |      0 |      0 |          0 |
+|     lite                                     |                                                  system_lite_0 |        349 |        296 |       0 |   53 |  438 |      0 |      0 |          0 |
+|       inst                                   |          axi_protocol_converter_v2_1_38_axi_protocol_converter |        349 |        296 |       0 |   53 |  438 |      0 |      0 |          0 |
+|         gen_axilite.gen_b2s_conv.axilite_b2s |                             axi_protocol_converter_v2_1_38_b2s |        349 |        296 |       0 |   53 |  438 |      0 |      0 |          0 |
+|           WR.aw_channel_0                    |                  axi_protocol_converter_v2_1_38_b2s_aw_channel |         96 |         96 |       0 |    0 |   78 |      0 |      0 |          0 |
+|             cmd_translator_0                 |           axi_protocol_converter_v2_1_38_b2s_cmd_translator__1 |         92 |         92 |       0 |    0 |   60 |      0 |      0 |          0 |
+|               wrap_cmd_0                     |                 axi_protocol_converter_v2_1_38_b2s_wrap_cmd__1 |         58 |         58 |       0 |    0 |   37 |      0 |      0 |          0 |
+|           RD.ar_channel_0                    |                  axi_protocol_converter_v2_1_38_b2s_ar_channel |         97 |         97 |       0 |    0 |   74 |      0 |      0 |          0 |
+|             cmd_translator_0                 |              axi_protocol_converter_v2_1_38_b2s_cmd_translator |         92 |         92 |       0 |    0 |   60 |      0 |      0 |          0 |
+|               wrap_cmd_0                     |                    axi_protocol_converter_v2_1_38_b2s_wrap_cmd |         58 |         58 |       0 |    0 |   37 |      0 |      0 |          0 |
+|           RD.r_channel_0                     |                   axi_protocol_converter_v2_1_38_b2s_r_channel |         59 |         14 |       0 |   45 |   24 |      0 |      0 |          0 |
+|           SI_REG                             |                  axi_register_slice_v2_1_37_axi_register_slice |         72 |         72 |       0 |    0 |  246 |      0 |      0 |          0 |
+|             r.r_pipe                         | axi_register_slice_v2_1_37_axic_register_slice__parameterized2 |         26 |         26 |       0 |    0 |   94 |      0 |      0 |          0 |
+|             ar.ar_pipe                       |                 axi_register_slice_v2_1_37_axic_register_slice |         18 |         18 |       0 |    0 |   62 |      0 |      0 |          0 |
+|             aw.aw_pipe                       |              axi_register_slice_v2_1_37_axic_register_slice__1 |         18 |         18 |       0 |    0 |   62 |      0 |      0 |          0 |
+|     mac_io                                   |                                                system_mac_io_0 |         99 |         99 |       0 |    0 |  383 |      0 |      0 |          0 |
+|       U0                                     |                                                       axi_gpio |         99 |         99 |       0 |    0 |  383 |      0 |      0 |          0 |
+|         gpio_core_1                          |                                                      GPIO_Core |         67 |         67 |       0 |    0 |  290 |      0 |      0 |          0 |
+|           (gpio_core_1)                      |                                                      GPIO_Core |         67 |         67 |       0 |    0 |  162 |      0 |      0 |          0 |
+|           Dual.INPUT_DOUBLE_REGS5            |                                           xpm_cdc_array_single |          0 |          0 |       0 |    0 |  128 |      0 |      0 |          0 |
+|         AXI_LITE_IPIF_I                      |                                                  axi_lite_ipif |         30 |         30 |       0 |    0 |   58 |      0 |      0 |          0 |
+|           (I_SLAVE_ATTACHMENT)               |                                               slave_attachment |         21 |         21 |       0 |    0 |   52 |      0 |      0 |          0 |
++----------------------------------------------+----------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
