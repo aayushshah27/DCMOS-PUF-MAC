@@ -1,0 +1,2 @@
+PASS pre-lock, busy rejection, held request, timeout, reset recovery, lock loss
+tb/tb_faults.sv:28: $finish called at 970000 (1ps)

@@ -1,0 +1,9 @@
+/project/
+/route/
+/.Xil/
+*.vvp
+*.wdb
+*.pb
+*.dcp
+*.backup.*
+/clockInfo.txt

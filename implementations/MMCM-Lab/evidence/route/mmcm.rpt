@@ -1,0 +1,261 @@
+Property                                    Type     Read-only  Value
+ADDER_THRESHOLD                             int      false
+ADV_USEFUL_SKEW                             bool     false
+AIE.COLOCATED_MEMORIES                      string*  false
+AIE.COLOCATED_NODES                         string*  false
+AIE.NOT_COLOCATED_MEMORIES                  string*  false
+AIE.NOT_COLOCATED_NODES                     string*  false
+AIE.RESERVED_MEMORY.BANK                    int      false
+AIE.RESERVED_MEMORY.COLUMN                  int      false
+AIE.RESERVED_MEMORY.OFFSET                  int      false
+AIE.RESERVED_MEMORY.ROW                     int      false
+AIE.RUNTIME                                 double   false
+AIE.TILE.COLUMN                             string   false
+AIE.TILE.NAME                               string   false
+AIE.TILE.ROW                                string   false
+ASYNC_REG                                   bool     false
+AUTOPIPELINE_MODULE                         bool     false
+BANDWIDTH                                   string   false      OPTIMIZED
+BEL                                         string   false      MMCME2_ADV.MMCME2_ADV
+BLI                                         enum     false
+BLKNM                                       string   true
+BLOCK_SYNTH.ADDER_THRESHOLD                 int      false
+BLOCK_SYNTH.CASCADE_HEIGHT                  int      false
+BLOCK_SYNTH.COMPARATOR_THRESHOLD            int      false
+BLOCK_SYNTH.CONTROL_SET_THRESHOLD           int      false
+BLOCK_SYNTH.EXTRACT_PARTITION               int      false
+BLOCK_SYNTH.FLATTEN_HIERARCHY               enum     false
+BLOCK_SYNTH.FLATTEN_INSIDE_PARTITION        int      false
+BLOCK_SYNTH.FSM_EXTRACTION                  enum     false
+BLOCK_SYNTH.KEEP_EQUIVALENT_REGISTER        int      false
+BLOCK_SYNTH.LOGIC_COMPACTION                bool     false
+BLOCK_SYNTH.LUT_CASCADE                     bool     false
+BLOCK_SYNTH.LUT_COMBINING                   int      false
+BLOCK_SYNTH.MAX_LUT_INPUT                   int      false
+BLOCK_SYNTH.MUXF_MAPPING                    int      false
+BLOCK_SYNTH.POST_MAP_CONTROL_SET_THRESHOLD  int      false
+BLOCK_SYNTH.PRESERVE_BOUNDARY               int      false
+BLOCK_SYNTH.RAM_DECOMP                      enum     false
+BLOCK_SYNTH.RAM_STYLE                       enum     false
+BLOCK_SYNTH.RETIMING                        int      false
+BLOCK_SYNTH.ROM_MAPPING                     int      false
+BLOCK_SYNTH.RW_ADDR_COLLISION               bool     false
+BLOCK_SYNTH.SHREG_MIN_SIZE                  int      false
+BLOCK_SYNTH.SRL_STYLE                       enum     false
+BLOCK_SYNTH.STRATEGY                        enum     false
+BLOCK_SYNTH.USER_PROVIDED                   string   false
+BOX_TYPE                                    string   false      PRIMITIVE
+BUFG                                        enum     true
+CARRY_REMAP                                 int      false
+CASCADE_HEIGHT                              int      false
+CELL_BLOAT_FACTOR                           enum     false
+CLASS                                       string   true       cell
+CLKFBOUT_MULT_F                             double   false      10.000
+CLKFBOUT_PHASE                              double   false      0.000
+CLKFBOUT_USE_FINE_PS                        bool     false      0
+CLKIN1_PERIOD                               double   false      10.000
+CLKIN2_PERIOD                               double   false      0.000
+CLKOUT0_DIVIDE_F                            double   false      20.000
+CLKOUT0_DUTY_CYCLE                          double   false      0.500
+CLKOUT0_PHASE                               double   false      0.000
+CLKOUT0_USE_FINE_PS                         bool     false      0
+CLKOUT1_DIVIDE                              int      false      20
+CLKOUT1_DUTY_CYCLE                          double   false      0.500
+CLKOUT1_PHASE                               double   false      180.000
+CLKOUT1_USE_FINE_PS                         bool     false      1
+CLKOUT2_DIVIDE                              int      false      1
+CLKOUT2_DUTY_CYCLE                          double   false      0.500
+CLKOUT2_PHASE                               double   false      0.000
+CLKOUT2_USE_FINE_PS                         bool     false      0
+CLKOUT3_DIVIDE                              int      false      1
+CLKOUT3_DUTY_CYCLE                          double   false      0.500
+CLKOUT3_PHASE                               double   false      0.000
+CLKOUT3_USE_FINE_PS                         bool     false      0
+CLKOUT4_CASCADE                             bool     false      0
+CLKOUT4_DIVIDE                              int      false      1
+CLKOUT4_DUTY_CYCLE                          double   false      0.500
+CLKOUT4_PHASE                               double   false      0.000
+CLKOUT4_USE_FINE_PS                         bool     false      0
+CLKOUT5_DIVIDE                              int      false      1
+CLKOUT5_DUTY_CYCLE                          double   false      0.500
+CLKOUT5_PHASE                               double   false      0.000
+CLKOUT5_USE_FINE_PS                         bool     false      0
+CLKOUT6_DIVIDE                              int      false      1
+CLKOUT6_DUTY_CYCLE                          double   false      0.500
+CLKOUT6_PHASE                               double   false      0.000
+CLKOUT6_USE_FINE_PS                         bool     false      0
+CLOCK_LOW_FANOUT                            bool     false
+CLOCK_REGION                                string   false
+COMPENSATION                                string   false      BUF_IN
+CONTROL_SET_REMAP                           enum     false
+CONVERT_BRAM8                               bool     true
+DCI_VALUE                                   int      false
+DELAY_BYPASS                                bool     false
+DISABLE_SHAPE_CREATION                      bool     false
+DIVCLK_DIVIDE                               int      false      1
+DONT_PARTITION                              bool     false
+DONT_TOUCH                                  bool     false
+DSP_FOLDING                                 bool     false
+DSP_REG_OPT                                 enum     false
+EQUIVALENT_DRIVER_GROUP                     string   false
+EQUIVALENT_DRIVER_OPT                       string   false
+ESSENTIAL_CLASSIFICATION_VALUE              int      false
+EXTRACT_ENABLE                              bool     false
+EXTRACT_RESET                               bool     false
+FILE_NAME                                   string   true       rtl/phase_lab.sv
+FORCE_MAX_FANOUT                            string   false
+FSM_ENCODING                                enum     false
+FSM_SAFE_STATE                              enum     false
+HBLKNM                                      string   true
+HD.ISOLATED                                 bool     false
+HD.ISOLATED_EXEMPT                          bool     false
+HD.PLATFORM_WRAPPER                         bool     false
+HD.RECONFIGURABLE                           bool     false
+HD.RECONFIGURABLE_CONTAINER                 bool     false
+HD.RECONFIG_PLATFORM                        bool     false
+HD.TANDEM                                   int      false
+HLUTNM                                      string   false
+H_SET                                       string   true
+IMR                                         enum     false
+INIT_VAL                                    string   true
+INSERT_MBUFG_CONTROL_LOGIC                  bool     false      0
+IOB                                         enum     false
+IOBDELAY                                    enum     false
+IOB_TRI_REG                                 bool     false
+IODELAY_GROUP                               string   false
+IPROGRAMMING                                string   false
+IS_BEL_FIXED                                bool     false      0
+IS_BLACKBOX                                 bool     true       0
+IS_BOUNDARY_INST                            bool     true       0
+IS_CLKINSEL_INVERTED                        binary   false      1'b0
+IS_CLOCK_GATED                              bool     true
+IS_DEBUGGABLE                               bool     true       1
+IS_ENCRYPTED                                bool     true       0
+IS_LOC_FIXED                                bool     false      0
+IS_MATCHED                                  bool     true       1
+IS_ORIG_CELL                                bool     true       1
+IS_PRIMITIVE                                bool     true       1
+IS_PSEN_INVERTED                            binary   false      1'b0
+IS_PSINCDEC_INVERTED                        binary   false      1'b0
+IS_PWRDWN_INVERTED                          binary   false      1'b0
+IS_REUSED                                   bool     true       0
+IS_RST_INVERTED                             binary   false      1'b0
+IS_SEQUENTIAL                               bool     true       1
+KEEP                                        string   false
+KEEP_HIERARCHY                              enum     false
+KEEP_PRSHELL_DISCONNECT                     bool     true
+LINE_NUMBER                                 int      true       16
+LOC                                         site     false      MMCME2_ADV_X1Y0
+LOCK_PINS                                   string*  false
+LOOKAHEAD8_REMAP                            int      false
+LOPT_BUFG_MISC                              bool     true
+LUTNM                                       string   false
+LUT_DECOMPOSE                               bool     false
+LUT_REMAP                                   bool     false
+MACRO_NAME                                  string   true
+MAX_FANOUT                                  string   false
+MAX_FANOUT_MODE                             enum     false
+MEM.ADDRESS_BEGIN                           int      false
+MEM.ADDRESS_END                             int      false
+MEM.ADDRESS_SPACE                           bool     false
+MEM.ADDRESS_SPACE_BEGIN                     int      false
+MEM.ADDRESS_SPACE_DATA_LSB                  int      false
+MEM.ADDRESS_SPACE_DATA_MSB                  int      false
+MEM.ADDRESS_SPACE_DATA_WIDTH                int      false
+MEM.ADDRESS_SPACE_END                       int      false
+MEM.ADDRESS_SPACE_WORD_WIDTH                int      false
+MEM.CORE_MEMORY_WIDTH                       int      false
+MEM.DATA_LSB                                int      false
+MEM.DATA_MSB                                int      false
+MEM.ENDIANNESS                              string   false
+MEM.PORTA.ADDRESS_BEGIN                     int      false
+MEM.PORTA.ADDRESS_END                       int      false
+MEM.PORTA.DATA_BIT_LAYOUT                   string   false
+MEM.PORTA.DATA_LSB                          int      false
+MEM.PORTA.DATA_MSB                          int      false
+MEM.PORTB.ADDRESS_BEGIN                     int      false
+MEM.PORTB.ADDRESS_END                       int      false
+MEM.PORTB.DATA_BIT_LAYOUT                   string   false
+MEM.PORTB.DATA_LSB                          int      false
+MEM.PORTB.DATA_MSB                          int      false
+METHODOLOGY_DRC_VIOS                        string   false
+MIG_FLOORPLAN_MODE                          enum     false
+MUXF_REMAP                                  bool     false
+NAME                                        string   true       mmcm
+NODELAY                                     bool     true
+OPROGRAMMING                                string   false
+OPT_MODIFIED                                string   true
+ORIG_CELL_NAME                              string   false
+ORIG_REF_NAME                               string   true       MMCME2_ADV
+PARENT                                      string   true
+PBLOCK                                      string   true
+PHASESHIFT_MODE                             enum     false
+PHYSOPT_RETIMING_BACKWARD                   bool     false
+PHYSOPT_RETIMING_FORWARD                    bool     false
+PHYS_OPT_MODIFIED                           string   true
+PHYS_OPT_SKIPPED                            string   true
+PHYS_SRL2PIPELINE                           bool     false
+POWER_OPTED_CE                              string   true
+PRIMITIVE_COUNT                             int      true       1
+PRIMITIVE_GROUP                             enum     true       CLK
+PRIMITIVE_LEVEL                             enum     true       LEAF
+PRIMITIVE_SUBGROUP                          enum     true       gclk
+PRIMITIVE_TYPE                              enum     true       CLK.gclk.MMCME2_ADV
+PRSHELL_OK_FOR_IMPL                         bool     true
+PRSHELL_SKIP_IP                             bool     true
+PSIP_RETIMING_BACKWARD                      bool     false
+PSIP_RETIMING_FORWARD                       bool     false
+PWR_MODE                                    enum     true
+RAM_DECOMP                                  enum     false
+RAM_STYLE                                   enum     false
+REF_JITTER1                                 double   false      0.010
+REF_JITTER2                                 double   false      0.010
+REF_NAME                                    string   true       MMCME2_ADV
+REG_TO_SRL                                  bool     false
+RETIMING_BACKWARD                           int      false
+RETIMING_FORWARD                            int      false
+REUSE_STATUS                                enum     true
+RLOC                                        string   true
+ROM_STYLE                                   enum     false
+RPM                                         string   true
+RPM_GRID                                    enum     true
+RTL_RAM_STYLE                               string   true
+RW_ADDR_COLLISION                           bool     false
+SCOPED_NAME                                 string   true       mmcm
+SDX_FEATURE_ROM                             bool     false
+SETUP_SLACK                                 double   false
+SEU_PROTECTED                               long     false
+SHREG_EXTRACT                               enum     false
+SIM_COLLISION_CHECK                         enum     true
+SLR                                         string   false
+SLR_INDEX                                   int      true       0
+SOFT_HLUTNM                                 string   false
+SOFT_MACRO.CLUSTER                          string   false
+SOFT_MACRO.COORDINATE                       string   false
+SRL_STAGES_TO_REG_INPUT                     int      false
+SRL_STAGES_TO_REG_OUTPUT                    int      false
+SRL_STYLE                                   enum     false
+SRL_TO_REG                                  bool     false
+SS_EN                                       string   false      FALSE
+SS_MODE                                     string   false      CENTER_HIGH
+SS_MOD_PERIOD                               int      false      10000
+STARTUP_WAIT                                bool     false      0
+STATUS                                      enum     true       PLACED
+TDM_COUNTER_CELL                            int      true
+TDM_GROUP_CELL                              int      true
+TDM_KEEP                                    bool     true
+TRANSIENT_FILTER                            enum     false
+USER_CLUSTER                                string   false
+USER_LAGUNA                                 bool     false
+USER_RAM_AVERAGE_ACTIVITY                   int      false
+USER_SKIP_OBFUSCATION                       bool     false
+USER_SLL_REG                                bool     false
+USER_SLR_ASSIGNMENT                         string   false
+USE_DSP                                     enum     false
+USE_DSP48                                   enum     false
+USE_LUTNM                                   bool     false
+USE_RLOC                                    bool     true
+XBLKNM                                      string   true
+XPM_CDC                                     enum     false
+XSTLIB                                      bool     true
+map_to_module                               int      false

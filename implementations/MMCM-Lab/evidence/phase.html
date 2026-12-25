@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow capture | MMCM lab</title>
+<style>
+body{margin:0;background:#f2f5f9;color:#152942;font:16px/1.5 system-ui,sans-serif}main{max-width:920px;margin:5vh auto;padding:22px}section{background:white;border:1px solid #dce5ee;border-radius:18px;padding:22px;margin:20px 0}h1{line-height:1.15;font-size:clamp(28px,4vw,43px);letter-spacing:-.04em;margin:.25em 0}h2{font-size:21px;margin:0}small{color:#14625e;letter-spacing:.13em;font-weight:700}p{color:#475a73}button{font:inherit;font-weight:650;background:#f1f5fa;border:1px solid #ced9e3;padding:8px 13px;cursor:pointer;color:#193955;border-radius:9px}button[aria-pressed=true]{background:#163555;color:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}svg{width:100%;display:block;margin-top:18px}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;text-align:left}td,th{border-top:1px solid #dae2eb;padding:7px 3px}th{color:#566782;font-size:.88em}.scroll{overflow:auto}#outcome{font-weight:650}a{color:#115682}footer{font-size:14px;color:#526780}
+</style>
+<main><small>DCMOS · MMCM LAB / XSIM</small><h1>When does the shadow sample change?</h1>
+<p>The main clock stays at 50 MHz. Choose a checkpoint to see whether the shadow edge arrived before the dummy chain finished switching.</p>
+<section><h2>Phase checkpoints in run order</h2><nav aria-label="Phase in signed steps"></nav>
+<p id="info"></p>
+<svg viewBox="0 0 800 195" role="img" aria-label="Detail from 8.5 to 11.5 ns comparing the data transition with the selected capture edge">
+<rect x="40" y="55" width="264" height="65" fill="#fff0e4"/><rect x="304" y="55" width="456" height="65" fill="#e0f5ef"/>
+<g font-family="system-ui" font-size="16" font-weight="600" fill="#1e3951"><text x="170" y="94" text-anchor="middle">Previous value</text><text x="530" y="94" text-anchor="middle">New value</text>
+<path d="M304 51V145" stroke="#536a80" stroke-width="2" stroke-dasharray="4 4"/><text x="304" y="164" text-anchor="middle">9.60 ns transition</text>
+<text x="40" y="144">8.5 ns</text><text x="760" y="144" text-anchor="end">11.5 ns</text>
+<g id="marker"><path d="M0 36V126" stroke="#152942" stroke-width="4"/><text y="26" text-anchor="middle" id="label"></text></g></g></svg>
+<div id="outcome" aria-live="polite"></div><p>Each checkpoint uses four alternating samples after settling. The 9.6 ns data delay is a testbench assumption.</p>
+<div class="scroll"><table><thead><tr><th>Sample</th><th>Main edge (ps)</th><th>Shadow edge (ps)</th><th>Sent</th><th>Captured</th></tr></thead><tbody></tbody></table></div></section>
+<footer>224 commands acknowledged · 36 simulated observations · No board measurements. <a href="phase.csv">View raw CSV</a></footer></main>
+<script>
+const data=[[1,0,0,1015000,1025000,10000,10000,180,0,0,0,1],[2,0,0,1035000,1045000,10000,10000,180,1,1,0,1],[3,0,0,1055000,1065000,10000,10000,180,0,0,0,1],[4,0,0,1075000,1085000,10000,10000,180,1,1,0,1],[5,1,-1,1335000,1344982,9983,9982,179.676,0,0,0,1],[6,1,-1,1355000,1364982,9983,9982,179.676,1,1,0,1],[7,1,-1,1375000,1384982,9983,9982,179.676,0,0,0,1],[8,1,-1,1395000,1404982,9983,9982,179.676,1,1,0,1],[9,28,-28,5295000,5304500,9500,9500,171,0,1,1,1],[10,28,-28,5315000,5324500,9500,9500,171,1,0,1,1],[11,28,-28,5335000,5344500,9500,9500,171,0,1,1,1],[12,28,-28,5355000,5364500,9500,9500,171,1,0,1,1],[13,56,-56,9395000,9404000,9000,9000,162,1,0,1,1],[14,56,-56,9415000,9424000,9000,9000,162,0,1,1,1],[15,56,-56,9435000,9444000,9000,9000,162,1,0,1,1],[16,56,-56,9455000,9464000,9000,9000,162,0,1,1,1],[17,84,-28,13495000,13504500,9500,9500,171,0,1,1,1],[18,84,-28,13515000,13524500,9500,9500,171,1,0,1,1],[19,84,-28,13535000,13544500,9500,9500,171,0,1,1,1],[20,84,-28,13555000,13564500,9500,9500,171,1,0,1,1],[21,112,0,17595000,17605000,10000,10000,180,1,1,0,1],[22,112,0,17615000,17625000,10000,10000,180,0,0,0,1],[23,112,0,17635000,17645000,10000,10000,180,1,1,0,1],[24,112,0,17655000,17665000,10000,10000,180,0,0,0,1],[25,140,28,21695000,21705500,10500,10500,189,0,0,0,1],[26,140,28,21715000,21725500,10500,10500,189,1,1,0,1],[27,140,28,21735000,21745500,10500,10500,189,0,0,0,1],[28,140,28,21755000,21765500,10500,10500,189,1,1,0,1],[29,168,56,25795000,25806000,11000,11000,198,1,1,0,1],[30,168,56,25815000,25826000,11000,11000,198,0,0,0,1],[31,168,56,25835000,25846000,11000,11000,198,1,1,0,1],[32,168,56,25855000,25866000,11000,11000,198,0,0,0,1],[33,224,0,33815000,33825000,10000,10000,180,0,0,0,1],[34,224,0,33835000,33845000,10000,10000,180,1,1,0,1],[35,224,0,33855000,33865000,10000,10000,180,0,0,0,1],[36,224,0,33875000,33885000,10000,10000,180,1,1,0,1]];
+const el=s=>document.querySelector(s);
+function show(k){
+ const rows=data.slice(4*k,4*k+4),r=rows[0],m=r[6],delta=m-9600;
+ [...el('nav').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+ el('#info').textContent='Checkpoint '+(k+1)+' of 9  ·  '+r[1]+' commands completed  ·  '+r[7].toFixed(3)+'°';
+ el('#marker').setAttribute('transform','translate('+((m-8500)*0.24+40)+' 0)');
+ el('#label').textContent=(m/1000).toFixed(3)+' ns';
+ el('#outcome').textContent=rows.reduce((s,v)=>s+v[10],0)+' of 4 disagreed. The shadow edge arrived '+Math.abs(delta)+' ps '+(delta<0?'before':'after')+' the modeled transition.';
+ el('#outcome').style.color=delta<0?'#a14009':'#006357';
+ el('tbody').innerHTML=rows.map(v=>'<tr>'+[0,3,4,8,9].map(i=>'<td>'+v[i]+'</td>').join('')+'</tr>').join('');
+}
+data.filter((v,i)=>i%4===0).forEach((v,k)=>{let b=document.createElement('button');b.textContent=(v[2]>0?'+':'')+v[2];b.onclick=()=>show(k);b.setAttribute('aria-label','Checkpoint '+(k+1)+', '+v[2]+' steps');el('nav').appendChild(b)});show(2);
+</script></html>

@@ -1,0 +1,11 @@
+Time resolution is 1 ps
+EDGE steps=0 expected_ps=10000 observed_ps=10000 disagree=0
+EDGE steps=-1 expected_ps=9983 observed_ps=9982 disagree=0
+EDGE steps=-28 expected_ps=9500 observed_ps=9500 disagree=1
+EDGE steps=-56 expected_ps=9000 observed_ps=9000 disagree=1
+EDGE steps=-28 expected_ps=9500 observed_ps=9500 disagree=1
+EDGE steps=0 expected_ps=10000 observed_ps=10000 disagree=0
+EDGE steps=28 expected_ps=10500 observed_ps=10500 disagree=0
+EDGE steps=56 expected_ps=11000 observed_ps=11000 disagree=0
+EDGE steps=0 expected_ps=10000 observed_ps=10000 disagree=0
+PHASE_LAB_PASS requests=224 acknowledgements=224 samples=36 synthetic_mismatches=12

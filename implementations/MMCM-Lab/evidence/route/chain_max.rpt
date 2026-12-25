@@ -1,0 +1,123 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Fri Dec 25 19:11:17 2026
+| Host         : [host] running 64-bit major release  (build 9200)
+| Command      : report_timing -from [get_cells -hier -filter {NAME =~ *launch_q_reg* && REF_NAME =~ FD*}] -to [get_cells -hier -filter {NAME =~ *sample_q_reg* && REF_NAME =~ FD*}] -delay_type max -path_type full_clock_expanded -file route/chain_max.rpt
+| Design       : phase_lab
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.206ns  (required time - arrival time)
+  Source:                 launch_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by c0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            sample_q_reg/D
+                            (rising edge-triggered cell FDRE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Path Group:             c1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (c1 rise@10.000ns - c0 rise@0.000ns)
+  Data Path Delay:        9.269ns  (logic 3.432ns (37.027%)  route 5.837ns (62.973%))
+  Logic Levels:           24  (LUT1=24)
+  Clock Path Skew:        -0.354ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.629ns = ( 14.629 - 10.000 )
+    Source Clock Delay      (SCD):    5.153ns
+    Clock Pessimism Removal (CPR):    0.170ns
+  Clock Uncertainty:      0.202ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.147ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock c0 rise edge)         0.000     0.000 r  <hidden>
+    U7                                                0.000     0.000 r  ref100
+                         net (fo=0)                   0.000     0.000    ref100
+    U7                   IBUF (Prop_ibuf_I_O)         1.058     1.058 r  ref100_IBUF_inst/O
+                         net (fo=1, routed)           2.171     3.229    ref100_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101     3.330 r  ref100_IBUF_BUFG_inst/O
+                         net (fo=29, routed)          1.803     5.133    ref100_IBUF_BUFG
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.793     1.340 r  mmcm/CLKOUT0
+                         net (fo=1, routed)           1.889     3.229    c0
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.101     3.330 r  main_buf/O
+                         net (fo=2, routed)           1.823     5.153    main_clk_OBUF
+    SLICE_X1Y19          FDRE                                         r  launch_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y19          FDRE (Prop_fdre_C_Q)         0.456     5.609 r  launch_q_reg/Q
+                         net (fo=3, routed)           0.310     5.920    launch_q_OBUF
+    SLICE_X1Y20          LUT1 (Prop_lut1_I0_O)        0.124     6.044 r  link[0].stage/O
+                         net (fo=1, routed)           0.154     6.198    link[0].lut_q
+    SLICE_X1Y20          LUT1 (Prop_lut1_I0_O)        0.124     6.322 r  link[1].stage/O
+                         net (fo=1, routed)           0.287     6.609    link[1].lut_q
+    SLICE_X3Y20          LUT1 (Prop_lut1_I0_O)        0.124     6.733 r  link[2].stage/O
+                         net (fo=1, routed)           0.285     7.018    link[2].lut_q
+    SLICE_X1Y20          LUT1 (Prop_lut1_I0_O)        0.124     7.142 r  link[3].stage/O
+                         net (fo=1, routed)           0.154     7.296    link[3].lut_q
+    SLICE_X1Y20          LUT1 (Prop_lut1_I0_O)        0.124     7.420 r  link[4].stage/O
+                         net (fo=1, routed)           0.284     7.704    link[4].lut_q
+    SLICE_X3Y20          LUT1 (Prop_lut1_I0_O)        0.124     7.828 r  link[5].stage/O
+                         net (fo=1, routed)           0.295     8.123    link[5].lut_q
+    SLICE_X0Y20          LUT1 (Prop_lut1_I0_O)        0.124     8.247 r  link[6].stage/O
+                         net (fo=1, routed)           0.161     8.408    link[6].lut_q
+    SLICE_X0Y20          LUT1 (Prop_lut1_I0_O)        0.124     8.532 r  link[7].stage/O
+                         net (fo=1, routed)           0.283     8.815    link[7].lut_q
+    SLICE_X3Y20          LUT1 (Prop_lut1_I0_O)        0.124     8.939 r  link[8].stage/O
+                         net (fo=1, routed)           0.154     9.093    link[8].lut_q
+    SLICE_X3Y20          LUT1 (Prop_lut1_I0_O)        0.124     9.217 r  link[9].stage/O
+                         net (fo=1, routed)           0.310     9.527    link[9].lut_q
+    SLICE_X4Y20          LUT1 (Prop_lut1_I0_O)        0.124     9.651 r  link[10].stage/O
+                         net (fo=1, routed)           0.317     9.969    link[10].lut_q
+    SLICE_X3Y21          LUT1 (Prop_lut1_I0_O)        0.124    10.093 r  link[11].stage/O
+                         net (fo=1, routed)           0.285    10.378    link[11].lut_q
+    SLICE_X1Y21          LUT1 (Prop_lut1_I0_O)        0.124    10.502 r  link[12].stage/O
+                         net (fo=1, routed)           0.154    10.656    link[12].lut_q
+    SLICE_X1Y21          LUT1 (Prop_lut1_I0_O)        0.124    10.780 r  link[13].stage/O
+                         net (fo=1, routed)           0.284    11.064    link[13].lut_q
+    SLICE_X3Y21          LUT1 (Prop_lut1_I0_O)        0.124    11.188 r  link[14].stage/O
+                         net (fo=1, routed)           0.149    11.337    link[14].lut_q
+    SLICE_X3Y21          LUT1 (Prop_lut1_I0_O)        0.124    11.461 r  link[15].stage/O
+                         net (fo=1, routed)           0.282    11.743    link[15].lut_q
+    SLICE_X1Y21          LUT1 (Prop_lut1_I0_O)        0.124    11.867 r  link[16].stage/O
+                         net (fo=1, routed)           0.301    12.168    link[16].lut_q
+    SLICE_X3Y22          LUT1 (Prop_lut1_I0_O)        0.124    12.292 r  link[17].stage/O
+                         net (fo=1, routed)           0.154    12.445    link[17].lut_q
+    SLICE_X3Y22          LUT1 (Prop_lut1_I0_O)        0.124    12.569 r  link[18].stage/O
+                         net (fo=1, routed)           0.285    12.854    link[18].lut_q
+    SLICE_X1Y22          LUT1 (Prop_lut1_I0_O)        0.124    12.978 r  link[19].stage/O
+                         net (fo=1, routed)           0.149    13.127    link[19].lut_q
+    SLICE_X1Y22          LUT1 (Prop_lut1_I0_O)        0.124    13.251 r  link[20].stage/O
+                         net (fo=1, routed)           0.351    13.602    link[20].lut_q
+    SLICE_X0Y22          LUT1 (Prop_lut1_I0_O)        0.124    13.726 r  link[21].stage/O
+                         net (fo=1, routed)           0.165    13.891    link[21].lut_q
+    SLICE_X0Y22          LUT1 (Prop_lut1_I0_O)        0.124    14.015 r  link[22].stage/O
+                         net (fo=1, routed)           0.283    14.298    link[22].lut_q
+    SLICE_X3Y22          LUT1 (Prop_lut1_I0_O)        0.124    14.422 r  link[23].stage/O
+                         net (fo=1, routed)           0.000    14.422    link[23].lut_q
+    SLICE_X3Y22          FDRE                                         r  sample_q_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock c1 rise edge)        10.000    10.000 r  <hidden>
+    U7                                                0.000    10.000 r  ref100
+                         net (fo=0)                   0.000    10.000    ref100
+    U7                   IBUF (Prop_ibuf_I_O)         0.924    10.924 r  ref100_IBUF_inst/O
+                         net (fo=1, routed)           1.972    12.896    ref100_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    12.987 r  ref100_IBUF_BUFG_inst/O
+                         net (fo=29, routed)          1.609    14.596    ref100_IBUF_BUFG
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.425    11.171 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           1.725    12.896    c1
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.091    12.987 r  shadow_buf/O
+                         net (fo=2, routed)           1.642    14.629    shadow_clk_OBUF
+    SLICE_X3Y22          FDRE                                         r  sample_q_reg/C
+                         clock pessimism              0.170    14.799    <hidden>
+                         clock uncertainty           -0.202    14.597    <hidden>
+    SLICE_X3Y22          FDRE (Setup_fdre_C_D)        0.031    14.628    sample_q_reg
+  -------------------------------------------------------------------
+                         required time                         14.628    <hidden>
+                         arrival time                         -14.422    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.206    <hidden>

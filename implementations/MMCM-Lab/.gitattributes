@@ -1,0 +1,5 @@
+# Keep archived evidence byte-for-byte on Windows and Linux.
+evidence/** -text
+*.tcl text eol=lf
+*.sv text eol=lf
+*.xdc text eol=lf
