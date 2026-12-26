@@ -1,0 +1,15 @@
+Evidence_ID,Artifact_or_Result,Expected_Location_or_Source,Owner,Status,Interpretation_or_Action
+E01,Jan32 release archive checksum,implementations/Jan32/downloads/Jan32-SHA256SUMS.txt,Rohan,Reported complete,Verify before board programming
+E02,Frozen bitstream SHA-256,implementations/Jan32/package/freeze.json,Rohan,Reported complete,Expected 733c877fdbbe3b8618a7ef36bd9fde1d54e1096133cb3ece4a5ac216575f292d
+E03,Matching HWH SHA-256,implementations/Jan32/package/freeze.json,Rohan,Reported complete,Must match the same archive as bitstream
+E04,32-MAC implementation reports,implementations/Jan32/reports/,Rohan,Reported complete,Initial static 180-degree configuration only
+E05,Shared D-net evidence,implementations/Jan32/reports/pairs.csv,Rohan,Reported complete,768/768 pairs
+E06,Worst hold path,implementations/Jan32/reports/hold.rpt,Rohan,Reported complete,+0.025 ns; shadow accumulator to early capture register
+E07,RTL replay,implementations/Jan32/reports/replay.txt,Rohan,Partial coverage reported,327 words; 4 captures; 56 phase commands; full 138-command sweep not covered by this replay
+E08,Five software-stub datasets,implementations/Jan32/downloads/Jan32-STUB-only.zip,Rohan,Reported complete,227200 rows total; source=stub; zero disagreements expected
+E09,Het full ingestion pipeline,Team analysis repository/Het handoff,Het,Pending confirmation,Must ingest a real-schema CSV without code edits
+E10,Physical board mapping,Z2-01 through Z2-05 run log,Team,Pending hardware access,Record actual board identity and stable label
+E11,Physical board acquisitions,Jan32 hardware run folders,Team,Pending hardware access,Only validated hardware-source runs eligible for physical analysis
+E12,39,236 verification checks breakdown,RTL regression logs/testbench evidence,Aayush/Rohan,Needs source attachment,Do not publish the total without a traceable breakdown
+E13,Paper architecture/implementation section,docs/final-readiness/02_PAPER_SECTION_MAC_ARCHITECTURE.md,Aayush,Draft prepared,Team review and evidence citations required
+E14,Final board bring-up record,docs/final-readiness/templates/05_BOARD_RUN_LOG_TEMPLATE.csv,Aayush/Rohan,Template prepared,Complete during physical bring-up

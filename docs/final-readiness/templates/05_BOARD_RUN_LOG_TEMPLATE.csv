@@ -1,0 +1,6 @@
+board_id,physical_board_label,board_model,fpga_part,pynq_image_version,release_archive,release_archive_sha256,bitstream_sha256,hwh_sha256,acquire_script_sha256,operator,observer,start_utc,end_utc,program_pass,overlay_pass,axi_signature_pass,mmcm_lock_pass,phase_single_step_pass,full_sweep_pass,return_control_pass,main_arithmetic_pass,readout_valid_pass,rows_expected,rows_observed,csv_validator_pass,csv_sha256,run_folder,console_log,quarantine_reason,notes
+Z2-01,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Z2-02,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Z2-03,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Z2-04,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Z2-05,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
