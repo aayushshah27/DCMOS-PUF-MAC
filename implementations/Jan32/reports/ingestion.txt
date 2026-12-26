@@ -1,0 +1,6 @@
+PASS stub SIM_Z2-01 45440 rows 0 disagreements
+PASS stub SIM_Z2-02 45440 rows 0 disagreements
+PASS stub SIM_Z2-03 45440 rows 0 disagreements
+PASS stub SIM_Z2-04 45440 rows 0 disagreements
+PASS stub SIM_Z2-05 45440 rows 0 disagreements
+Distinct board IDs 5

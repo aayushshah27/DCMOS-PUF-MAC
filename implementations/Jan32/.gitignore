@@ -1,0 +1,10 @@
+/boards/
+/design/
+/.Xil/
+/runs/
+/rehearsal/
+*.vvp
+*.wdb
+*.pb
+*.backup.*
+driver.trace

@@ -1,0 +1,2 @@
+PASS GPIO replay lanes=32 captures=4 phase_commands=56 words=327
+tests/trace_tb.sv:66: $finish called at 98280000 (1ps)

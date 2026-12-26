@@ -1,0 +1,6 @@
+CHECKPOINT_PAIRS 768 unique 768
+LOCKED_CELLS 12929 LOCKED_NETS 19142
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+write_bitstream completed successfully
+JAN_BOARD_IMAGE 4045763

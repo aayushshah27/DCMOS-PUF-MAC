@@ -1,0 +1,197 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sat Dec 26 17:41:18 2026
+| Host         : [omitted]
+| Command      : report_timing -from [get_clocks -of_objects [get_pins mmcm/CLKOUT1]] -to [get_clocks -of_objects [get_pins mmcm/CLKOUT1]] -delay_type max -max_paths 3 -file ./reports/shadow_only.rpt
+| Design       : pynq_mac
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             17.434ns  (required time - arrival time)
+  Source:                 core/lanes/gen_mac[27].u_mac/shadow_epoch_reg/C
+                            (rising edge-triggered cell FDCE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            core/lanes/gen_mac[27].u_mac/shadow_epoch_reg/D
+                            (rising edge-triggered cell FDCE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Path Group:             c1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (c1 rise@30.000ns - c1 rise@10.000ns)
+  Data Path Delay:        2.217ns  (logic 0.664ns (29.957%)  route 1.553ns (70.043%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        0.000ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.891ns = ( 32.891 - 30.000 ) 
+    Source Clock Delay      (SCD):    3.198ns = ( 13.198 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    0.307ns
+  Clock Uncertainty:      0.098ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.183ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock c1 rise edge)        10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193    11.193    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101    11.294 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.980    13.274    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -4.287     8.987 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.206    11.193    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.101    11.294 r  shadow_buf/O
+                         net (fo=1632, routed)        1.904    13.198    core/lanes/gen_mac[27].u_mac/shadow_clk
+    SLICE_X66Y138        FDCE                                         r  core/lanes/gen_mac[27].u_mac/shadow_epoch_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X66Y138        FDCE (Prop_fdce_C_Q)         0.518    13.716 f  core/lanes/gen_mac[27].u_mac/shadow_epoch_reg/Q
+                         net (fo=3, routed)           1.243    14.959    core/lanes/gen_mac[27].u_mac/shadow_epoch
+    SLICE_X66Y139        LUT1 (Prop_lut1_I0_O)        0.146    15.105 r  core/lanes/gen_mac[27].u_mac/shadow_epoch_i_1/O
+                         net (fo=1, routed)           0.310    15.415    core/lanes/gen_mac[27].u_mac/p_0_in
+    SLICE_X66Y138        FDCE                                         r  core/lanes/gen_mac[27].u_mac/shadow_epoch_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock c1 rise edge)        30.000    30.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    30.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    31.088    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    31.179 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.770    32.949    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.873    29.076 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.012    31.088    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    31.179 r  shadow_buf/O
+                         net (fo=1632, routed)        1.712    32.891    core/lanes/gen_mac[27].u_mac/shadow_clk
+    SLICE_X66Y138        FDCE                                         r  core/lanes/gen_mac[27].u_mac/shadow_epoch_reg/C
+                         clock pessimism              0.307    33.198    <hidden>
+                         clock uncertainty           -0.098    33.100    <hidden>
+    SLICE_X66Y138        FDCE (Setup_fdce_C_D)       -0.251    32.849    core/lanes/gen_mac[27].u_mac/shadow_epoch_reg
+  -------------------------------------------------------------------
+                         required time                         32.849    <hidden>
+                         arrival time                         -15.415    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 17.434    <hidden>
+
+Slack (MET) :             17.484ns  (required time - arrival time)
+  Source:                 core/lanes/gen_mac[5].u_mac/shadow_epoch_reg/C
+                            (rising edge-triggered cell FDCE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            core/lanes/gen_mac[5].u_mac/shadow_epoch_reg/D
+                            (rising edge-triggered cell FDCE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Path Group:             c1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (c1 rise@30.000ns - c1 rise@10.000ns)
+  Data Path Delay:        2.144ns  (logic 0.749ns (34.932%)  route 1.395ns (65.068%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        0.000ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.883ns = ( 32.883 - 30.000 ) 
+    Source Clock Delay      (SCD):    3.188ns = ( 13.188 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    0.305ns
+  Clock Uncertainty:      0.098ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.183ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock c1 rise edge)        10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193    11.193    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101    11.294 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.980    13.274    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -4.287     8.987 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.206    11.193    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.101    11.294 r  shadow_buf/O
+                         net (fo=1632, routed)        1.894    13.188    core/lanes/gen_mac[5].u_mac/shadow_clk
+    SLICE_X67Y129        FDCE                                         r  core/lanes/gen_mac[5].u_mac/shadow_epoch_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X67Y129        FDCE (Prop_fdce_C_Q)         0.419    13.607 f  core/lanes/gen_mac[5].u_mac/shadow_epoch_reg/Q
+                         net (fo=3, routed)           0.823    14.430    core/lanes/gen_mac[5].u_mac/shadow_epoch
+    SLICE_X66Y129        LUT1 (Prop_lut1_I0_O)        0.330    14.760 r  core/lanes/gen_mac[5].u_mac/shadow_epoch_i_1/O
+                         net (fo=1, routed)           0.572    15.332    core/lanes/gen_mac[5].u_mac/p_0_in
+    SLICE_X67Y129        FDCE                                         r  core/lanes/gen_mac[5].u_mac/shadow_epoch_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock c1 rise edge)        30.000    30.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    30.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    31.088    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    31.179 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.770    32.949    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.873    29.076 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.012    31.088    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    31.179 r  shadow_buf/O
+                         net (fo=1632, routed)        1.704    32.883    core/lanes/gen_mac[5].u_mac/shadow_clk
+    SLICE_X67Y129        FDCE                                         r  core/lanes/gen_mac[5].u_mac/shadow_epoch_reg/C
+                         clock pessimism              0.305    33.188    <hidden>
+                         clock uncertainty           -0.098    33.090    <hidden>
+    SLICE_X67Y129        FDCE (Setup_fdce_C_D)       -0.274    32.816    core/lanes/gen_mac[5].u_mac/shadow_epoch_reg
+  -------------------------------------------------------------------
+                         required time                         32.816    <hidden>
+                         arrival time                         -15.332    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 17.484    <hidden>
+
+Slack (MET) :             17.516ns  (required time - arrival time)
+  Source:                 core/lanes/gen_mac[7].u_mac/shadow_epoch_reg/C
+                            (rising edge-triggered cell FDCE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            core/lanes/gen_mac[7].u_mac/shadow_epoch_reg/D
+                            (rising edge-triggered cell FDCE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Path Group:             c1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (c1 rise@30.000ns - c1 rise@10.000ns)
+  Data Path Delay:        2.134ns  (logic 0.742ns (34.767%)  route 1.392ns (65.233%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        0.000ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.894ns = ( 32.894 - 30.000 ) 
+    Source Clock Delay      (SCD):    3.201ns = ( 13.201 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    0.307ns
+  Clock Uncertainty:      0.098ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.183ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock c1 rise edge)        10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193    11.193    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101    11.294 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.980    13.274    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -4.287     8.987 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.206    11.193    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.101    11.294 r  shadow_buf/O
+                         net (fo=1632, routed)        1.907    13.201    core/lanes/gen_mac[7].u_mac/shadow_clk
+    SLICE_X65Y144        FDCE                                         r  core/lanes/gen_mac[7].u_mac/shadow_epoch_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y144        FDCE (Prop_fdce_C_Q)         0.419    13.620 f  core/lanes/gen_mac[7].u_mac/shadow_epoch_reg/Q
+                         net (fo=3, routed)           0.818    14.438    core/lanes/gen_mac[7].u_mac/shadow_epoch
+    SLICE_X64Y144        LUT1 (Prop_lut1_I0_O)        0.323    14.761 r  core/lanes/gen_mac[7].u_mac/shadow_epoch_i_1/O
+                         net (fo=1, routed)           0.574    15.335    core/lanes/gen_mac[7].u_mac/p_0_in
+    SLICE_X65Y144        FDCE                                         r  core/lanes/gen_mac[7].u_mac/shadow_epoch_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock c1 rise edge)        30.000    30.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    30.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    31.088    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    31.179 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.770    32.949    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.873    29.076 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.012    31.088    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    31.179 r  shadow_buf/O
+                         net (fo=1632, routed)        1.715    32.894    core/lanes/gen_mac[7].u_mac/shadow_clk
+    SLICE_X65Y144        FDCE                                         r  core/lanes/gen_mac[7].u_mac/shadow_epoch_reg/C
+                         clock pessimism              0.307    33.201    <hidden>
+                         clock uncertainty           -0.098    33.103    <hidden>
+    SLICE_X65Y144        FDCE (Setup_fdce_C_D)       -0.251    32.852    core/lanes/gen_mac[7].u_mac/shadow_epoch_reg
+  -------------------------------------------------------------------
+                         required time                         32.852    <hidden>
+                         arrival time                         -15.335    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 17.516    <hidden>
+
+
+
+

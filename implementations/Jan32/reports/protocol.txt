@@ -1,0 +1,16 @@
+phase 1/4 steps=0 rows=32
+phase 2/4 steps=-1 rows=64
+phase 3/4 steps=-28 rows=96
+phase 4/4 steps=0 rows=128
+phase 1/4 steps=0 rows=32
+phase 2/4 steps=-1 rows=64
+phase 3/4 steps=-28 rows=96
+phase 4/4 steps=0 rows=128
+Rejected main Invalid readout, main arithmetic error or disagreement at control phase
+phase 1/4 steps=0 rows=32
+Rejected phase Unexpected PSDONE counter
+Rejected invalid Invalid readout, main arithmetic error or disagreement at control phase
+Rejected control Invalid readout, main arithmetic error or disagreement at control phase
+Rejected fault MMCM fault. Reprogram the frozen overlay
+Rejected timeout GPIO timeout op=0 tag=0x80000000
+PASS independent command model, XOR retention and six refusal cases

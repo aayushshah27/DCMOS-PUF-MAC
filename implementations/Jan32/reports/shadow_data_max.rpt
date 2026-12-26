@@ -1,0 +1,277 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sat Dec 26 17:41:39 2026
+| Host         : [omitted]
+| Command      : report_timing -from [get_clocks -of_objects [get_pins mmcm/CLKOUT0]] -to [get_pins -hier -filter {NAME =~ core/lanes/*/shadow_acc_reg*/D}] -delay_type max -max_paths 3 -path_type full_clock_expanded -file ./reports/shadow_data_max.rpt
+| Design       : pynq_mac
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.184ns  (required time - arrival time)
+  Source:                 core/b_lanes_reg[50]/C
+                            (rising edge-triggered cell FDRE clocked by c0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/lanes/gen_mac[6].u_mac/shadow_acc_reg[21]/D
+                            (rising edge-triggered cell FDCE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Path Group:             c1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (c1 rise@10.000ns - c0 rise@0.000ns)
+  Data Path Delay:        8.958ns  (logic 4.009ns (44.754%)  route 4.949ns (55.246%))
+  Logic Levels:           11  (CARRY4=7 LUT3=2 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.433ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.829ns = ( 12.829 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.173ns
+    Clock Pessimism Removal (CPR):    -0.089ns
+  Clock Uncertainty:      0.218ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.183ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock c0 rise edge)         0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.294 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.980     3.274    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -4.287    -1.013 r  mmcm/CLKOUT0
+                         net (fo=1, routed)           2.206     1.193    c0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.101     1.294 r  main_buf/O
+                         net (fo=3978, routed)        1.879     3.173    core/main_clk
+    SLICE_X31Y130        FDRE                                         r  core/b_lanes_reg[50]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y130        FDRE (Prop_fdre_C_Q)         0.456     3.629 r  core/b_lanes_reg[50]/Q
+                         net (fo=16, routed)          1.351     4.980    core/lanes/gen_mac[6].u_mac/arithmetic/b[2]
+    SLICE_X31Y130        LUT6 (Prop_lut6_I0_O)        0.124     5.104 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_37/O
+                         net (fo=2, routed)           0.812     5.916    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_37_n_0
+    SLICE_X30Y131        CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     6.312 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_17/CO[3]
+                         net (fo=1, routed)           0.000     6.312    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_17_n_0
+    SLICE_X30Y132        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     6.531 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_15/O[0]
+                         net (fo=2, routed)           0.587     7.118    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_15_n_7
+    SLICE_X29Y132        LUT3 (Prop_lut3_I2_O)        0.289     7.407 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_8/O
+                         net (fo=2, routed)           0.859     8.266    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_8_n_0
+    SLICE_X29Y132        LUT4 (Prop_lut4_I3_O)        0.326     8.592 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_12/O
+                         net (fo=1, routed)           0.000     8.592    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_12_n_0
+    SLICE_X29Y132        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     9.142 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.142    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_5_n_0
+    SLICE_X29Y133        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     9.476 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[16]_INST_0_i_6/O[1]
+                         net (fo=1, routed)           0.722    10.198    core/lanes/gen_mac[6].u_mac/arithmetic/product_ext[13]
+    SLICE_X33Y136        LUT3 (Prop_lut3_I1_O)        0.303    10.501 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[12]_INST_0_i_3/O
+                         net (fo=1, routed)           0.000    10.501    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[12]_INST_0_i_3_n_0
+    SLICE_X33Y136        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.051 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[12]_INST_0/CO[3]
+                         net (fo=1, routed)           0.000    11.051    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[12]_INST_0_n_0
+    SLICE_X33Y137        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.165 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[16]_INST_0/CO[3]
+                         net (fo=1, routed)           0.000    11.165    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[16]_INST_0_n_0
+    SLICE_X33Y138        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    11.513 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[20]_INST_0/O[1]
+                         net (fo=2, routed)           0.618    12.131    core/lanes/gen_mac[6].u_mac/next_acc[21]
+    SLICE_X32Y138        FDCE                                         r  core/lanes/gen_mac[6].u_mac/shadow_acc_reg[21]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock c1 rise edge)        10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.179 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.770    12.949    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.873     9.076 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.012    11.088    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.179 r  shadow_buf/O
+                         net (fo=1632, routed)        1.650    12.829    core/lanes/gen_mac[6].u_mac/shadow_clk
+    SLICE_X32Y138        FDCE                                         r  core/lanes/gen_mac[6].u_mac/shadow_acc_reg[21]/C
+                         clock pessimism             -0.089    12.740    <hidden>
+                         clock uncertainty           -0.218    12.522    <hidden>
+    SLICE_X32Y138        FDCE (Setup_fdce_C_D)       -0.207    12.315    core/lanes/gen_mac[6].u_mac/shadow_acc_reg[21]
+  -------------------------------------------------------------------
+                         required time                         12.315    <hidden>
+                         arrival time                         -12.131    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.184    <hidden>
+
+Slack (MET) :             0.215ns  (required time - arrival time)
+  Source:                 core/b_lanes_reg[50]/C
+                            (rising edge-triggered cell FDRE clocked by c0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/lanes/gen_mac[6].u_mac/shadow_acc_reg[23]/D
+                            (rising edge-triggered cell FDCE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Path Group:             c1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (c1 rise@10.000ns - c0 rise@0.000ns)
+  Data Path Delay:        8.936ns  (logic 3.990ns (44.649%)  route 4.946ns (55.351%))
+  Logic Levels:           11  (CARRY4=7 LUT3=2 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.433ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.829ns = ( 12.829 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.173ns
+    Clock Pessimism Removal (CPR):    -0.089ns
+  Clock Uncertainty:      0.218ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.183ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock c0 rise edge)         0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.294 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.980     3.274    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -4.287    -1.013 r  mmcm/CLKOUT0
+                         net (fo=1, routed)           2.206     1.193    c0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.101     1.294 r  main_buf/O
+                         net (fo=3978, routed)        1.879     3.173    core/main_clk
+    SLICE_X31Y130        FDRE                                         r  core/b_lanes_reg[50]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y130        FDRE (Prop_fdre_C_Q)         0.456     3.629 r  core/b_lanes_reg[50]/Q
+                         net (fo=16, routed)          1.351     4.980    core/lanes/gen_mac[6].u_mac/arithmetic/b[2]
+    SLICE_X31Y130        LUT6 (Prop_lut6_I0_O)        0.124     5.104 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_37/O
+                         net (fo=2, routed)           0.812     5.916    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_37_n_0
+    SLICE_X30Y131        CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     6.312 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_17/CO[3]
+                         net (fo=1, routed)           0.000     6.312    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_17_n_0
+    SLICE_X30Y132        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     6.531 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_15/O[0]
+                         net (fo=2, routed)           0.587     7.118    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_15_n_7
+    SLICE_X29Y132        LUT3 (Prop_lut3_I2_O)        0.289     7.407 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_8/O
+                         net (fo=2, routed)           0.859     8.266    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_8_n_0
+    SLICE_X29Y132        LUT4 (Prop_lut4_I3_O)        0.326     8.592 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_12/O
+                         net (fo=1, routed)           0.000     8.592    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_12_n_0
+    SLICE_X29Y132        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     9.142 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.142    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[8]_INST_0_i_5_n_0
+    SLICE_X29Y133        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     9.476 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[16]_INST_0_i_6/O[1]
+                         net (fo=1, routed)           0.722    10.198    core/lanes/gen_mac[6].u_mac/arithmetic/product_ext[13]
+    SLICE_X33Y136        LUT3 (Prop_lut3_I1_O)        0.303    10.501 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[12]_INST_0_i_3/O
+                         net (fo=1, routed)           0.000    10.501    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[12]_INST_0_i_3_n_0
+    SLICE_X33Y136        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.051 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[12]_INST_0/CO[3]
+                         net (fo=1, routed)           0.000    11.051    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[12]_INST_0_n_0
+    SLICE_X33Y137        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.165 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[16]_INST_0/CO[3]
+                         net (fo=1, routed)           0.000    11.165    core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[16]_INST_0_n_0
+    SLICE_X33Y138        CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    11.494 r  core/lanes/gen_mac[6].u_mac/arithmetic/next_acc[20]_INST_0/O[3]
+                         net (fo=2, routed)           0.615    12.109    core/lanes/gen_mac[6].u_mac/next_acc[23]
+    SLICE_X32Y138        FDCE                                         r  core/lanes/gen_mac[6].u_mac/shadow_acc_reg[23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock c1 rise edge)        10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.179 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.770    12.949    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.873     9.076 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.012    11.088    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.179 r  shadow_buf/O
+                         net (fo=1632, routed)        1.650    12.829    core/lanes/gen_mac[6].u_mac/shadow_clk
+    SLICE_X32Y138        FDCE                                         r  core/lanes/gen_mac[6].u_mac/shadow_acc_reg[23]/C
+                         clock pessimism             -0.089    12.740    <hidden>
+                         clock uncertainty           -0.218    12.522    <hidden>
+    SLICE_X32Y138        FDCE (Setup_fdce_C_D)       -0.198    12.324    core/lanes/gen_mac[6].u_mac/shadow_acc_reg[23]
+  -------------------------------------------------------------------
+                         required time                         12.324    <hidden>
+                         arrival time                         -12.109    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.215    <hidden>
+
+Slack (MET) :             0.234ns  (required time - arrival time)
+  Source:                 core/a_lanes_reg[92]/C
+                            (rising edge-triggered cell FDRE clocked by c0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/lanes/gen_mac[11].u_mac/shadow_acc_reg[23]/D
+                            (rising edge-triggered cell FDCE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Path Group:             c1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (c1 rise@10.000ns - c0 rise@0.000ns)
+  Data Path Delay:        8.870ns  (logic 4.056ns (45.725%)  route 4.814ns (54.275%))
+  Logic Levels:           11  (CARRY4=6 LUT3=2 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.468ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.819ns = ( 12.819 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.198ns
+    Clock Pessimism Removal (CPR):    -0.089ns
+  Clock Uncertainty:      0.218ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.183ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock c0 rise edge)         0.000     0.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000     0.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.294 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.980     3.274    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -4.287    -1.013 r  mmcm/CLKOUT0
+                         net (fo=1, routed)           2.206     1.193    c0
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.101     1.294 r  main_buf/O
+                         net (fo=3978, routed)        1.904     3.198    core/main_clk
+    SLICE_X62Y139        FDRE                                         r  core/a_lanes_reg[92]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y139        FDRE (Prop_fdre_C_Q)         0.518     3.716 r  core/a_lanes_reg[92]/Q
+                         net (fo=17, routed)          1.317     5.033    core/lanes/gen_mac[11].u_mac/arithmetic/a[4]
+    SLICE_X60Y139        LUT6 (Prop_lut6_I1_O)        0.124     5.157 r  core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_37/O
+                         net (fo=2, routed)           0.555     5.712    core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_37_n_0
+    SLICE_X59Y139        LUT6 (Prop_lut6_I0_O)        0.124     5.836 r  core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_41/O
+                         net (fo=1, routed)           0.000     5.836    core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_41_n_0
+    SLICE_X59Y139        CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     6.237 r  core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_17/CO[3]
+                         net (fo=1, routed)           0.000     6.237    core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_17_n_0
+    SLICE_X59Y140        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     6.459 r  core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_15/O[0]
+                         net (fo=2, routed)           0.665     7.124    core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_15_n_7
+    SLICE_X58Y141        LUT3 (Prop_lut3_I2_O)        0.323     7.447 r  core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_8/O
+                         net (fo=2, routed)           0.857     8.304    core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_8_n_0
+    SLICE_X58Y141        LUT4 (Prop_lut4_I3_O)        0.328     8.632 r  core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_12/O
+                         net (fo=1, routed)           0.000     8.632    core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_12_n_0
+    SLICE_X58Y141        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     9.165 r  core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.165    core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[8]_INST_0_i_5_n_0
+    SLICE_X58Y142        CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     9.480 r  core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[16]_INST_0_i_6/O[3]
+                         net (fo=3, routed)           0.804    10.284    core/lanes/gen_mac[11].u_mac/arithmetic/product_ext[15]
+    SLICE_X51Y142        LUT3 (Prop_lut3_I0_O)        0.307    10.591 r  core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[16]_INST_0_i_5/O
+                         net (fo=1, routed)           0.000    10.591    core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[16]_INST_0_i_5_n_0
+    SLICE_X51Y142        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    11.123 r  core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[16]_INST_0/CO[3]
+                         net (fo=1, routed)           0.000    11.123    core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[16]_INST_0_n_0
+    SLICE_X51Y143        CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    11.452 r  core/lanes/gen_mac[11].u_mac/arithmetic/next_acc[20]_INST_0/O[3]
+                         net (fo=2, routed)           0.617    12.068    core/lanes/gen_mac[11].u_mac/next_acc[23]
+    SLICE_X50Y143        FDCE                                         r  core/lanes/gen_mac[11].u_mac/shadow_acc_reg[23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock c1 rise edge)        10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.179 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.770    12.949    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.873     9.076 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.012    11.088    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.179 r  shadow_buf/O
+                         net (fo=1632, routed)        1.640    12.819    core/lanes/gen_mac[11].u_mac/shadow_clk
+    SLICE_X50Y143        FDCE                                         r  core/lanes/gen_mac[11].u_mac/shadow_acc_reg[23]/C
+                         clock pessimism             -0.089    12.730    <hidden>
+                         clock uncertainty           -0.218    12.512    <hidden>
+    SLICE_X50Y143        FDCE (Setup_fdce_C_D)       -0.210    12.302    core/lanes/gen_mac[11].u_mac/shadow_acc_reg[23]
+  -------------------------------------------------------------------
+                         required time                         12.302    <hidden>
+                         arrival time                         -12.068    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.234    <hidden>
+
+
+
+

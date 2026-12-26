@@ -1,0 +1,191 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sat Dec 26 17:41:39 2026
+| Host         : [omitted]
+| Command      : report_timing -from [get_clocks -of_objects [get_pins mmcm/CLKOUT1]] -to [get_pins -hier -filter {NAME =~ core/early*/D}] -delay_type max -max_paths 3 -path_type full_clock_expanded -file ./reports/readout_max.rpt
+| Design       : pynq_mac
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             17.599ns  (required time - arrival time)
+  Source:                 core/lanes/gen_mac[29].u_mac/shadow_acc_reg[9]/C
+                            (rising edge-triggered cell FDCE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            core/early_reg[705]/D
+                            (rising edge-triggered cell FDRE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Path Group:             c1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (c1 rise@30.000ns - c1 rise@10.000ns)
+  Data Path Delay:        1.804ns  (logic 0.419ns (23.232%)  route 1.385ns (76.768%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.217ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.828ns = ( 32.828 - 30.000 ) 
+    Source Clock Delay      (SCD):    3.192ns = ( 13.192 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    0.147ns
+  Clock Uncertainty:      0.098ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.183ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock c1 rise edge)        10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193    11.193    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101    11.294 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.980    13.274    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -4.287     8.987 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.206    11.193    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.101    11.294 r  shadow_buf/O
+                         net (fo=1632, routed)        1.898    13.192    core/lanes/gen_mac[29].u_mac/shadow_clk
+    SLICE_X55Y113        FDCE                                         r  core/lanes/gen_mac[29].u_mac/shadow_acc_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X55Y113        FDCE (Prop_fdce_C_Q)         0.419    13.611 r  core/lanes/gen_mac[29].u_mac/shadow_acc_reg[9]/Q
+                         net (fo=1, routed)           1.385    14.996    core/s[705]
+    SLICE_X41Y112        FDRE                                         r  core/early_reg[705]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock c1 rise edge)        30.000    30.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    30.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    31.088    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    31.179 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.770    32.949    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.873    29.076 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.012    31.088    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    31.179 r  shadow_buf/O
+                         net (fo=1632, routed)        1.649    32.828    core/shadow_clk
+    SLICE_X41Y112        FDRE                                         r  core/early_reg[705]/C
+                         clock pessimism              0.147    32.975    <hidden>
+                         clock uncertainty           -0.098    32.876    <hidden>
+    SLICE_X41Y112        FDRE (Setup_fdre_C_D)       -0.282    32.594    core/early_reg[705]
+  -------------------------------------------------------------------
+                         required time                         32.594    <hidden>
+                         arrival time                         -14.996    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 17.599    <hidden>
+
+Slack (MET) :             17.646ns  (required time - arrival time)
+  Source:                 core/lanes/gen_mac[30].u_mac/shadow_acc_reg[14]/C
+                            (rising edge-triggered cell FDCE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            core/early_reg[734]/D
+                            (rising edge-triggered cell FDRE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Path Group:             c1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (c1 rise@30.000ns - c1 rise@10.000ns)
+  Data Path Delay:        1.971ns  (logic 0.456ns (23.133%)  route 1.515ns (76.867%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.226ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.822ns = ( 32.822 - 30.000 ) 
+    Source Clock Delay      (SCD):    3.195ns = ( 13.195 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    0.147ns
+  Clock Uncertainty:      0.098ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.183ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock c1 rise edge)        10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193    11.193    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101    11.294 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.980    13.274    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -4.287     8.987 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.206    11.193    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.101    11.294 r  shadow_buf/O
+                         net (fo=1632, routed)        1.901    13.195    core/lanes/gen_mac[30].u_mac/shadow_clk
+    SLICE_X61Y114        FDCE                                         r  core/lanes/gen_mac[30].u_mac/shadow_acc_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y114        FDCE (Prop_fdce_C_Q)         0.456    13.651 r  core/lanes/gen_mac[30].u_mac/shadow_acc_reg[14]/Q
+                         net (fo=1, routed)           1.515    15.166    core/s[734]
+    SLICE_X35Y120        FDRE                                         r  core/early_reg[734]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock c1 rise edge)        30.000    30.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    30.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    31.088    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    31.179 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.770    32.949    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.873    29.076 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.012    31.088    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    31.179 r  shadow_buf/O
+                         net (fo=1632, routed)        1.643    32.822    core/shadow_clk
+    SLICE_X35Y120        FDRE                                         r  core/early_reg[734]/C
+                         clock pessimism              0.147    32.969    <hidden>
+                         clock uncertainty           -0.098    32.870    <hidden>
+    SLICE_X35Y120        FDRE (Setup_fdre_C_D)       -0.058    32.812    core/early_reg[734]
+  -------------------------------------------------------------------
+                         required time                         32.812    <hidden>
+                         arrival time                         -15.166    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 17.646    <hidden>
+
+Slack (MET) :             17.658ns  (required time - arrival time)
+  Source:                 core/lanes/gen_mac[28].u_mac/shadow_acc_reg[8]/C
+                            (rising edge-triggered cell FDCE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            core/early_reg[680]/D
+                            (rising edge-triggered cell FDRE clocked by c1  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Path Group:             c1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (c1 rise@30.000ns - c1 rise@10.000ns)
+  Data Path Delay:        1.794ns  (logic 0.478ns (26.639%)  route 1.316ns (73.361%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.210ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.827ns = ( 32.827 - 30.000 ) 
+    Source Clock Delay      (SCD):    3.184ns = ( 13.184 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    0.147ns
+  Clock Uncertainty:      0.098ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.183ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock c1 rise edge)        10.000    10.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    10.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193    11.193    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101    11.294 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.980    13.274    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -4.287     8.987 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.206    11.193    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.101    11.294 r  shadow_buf/O
+                         net (fo=1632, routed)        1.890    13.184    core/lanes/gen_mac[28].u_mac/shadow_clk
+    SLICE_X54Y120        FDCE                                         r  core/lanes/gen_mac[28].u_mac/shadow_acc_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y120        FDCE (Prop_fdce_C_Q)         0.478    13.662 r  core/lanes/gen_mac[28].u_mac/shadow_acc_reg[8]/Q
+                         net (fo=1, routed)           1.316    14.978    core/s[680]
+    SLICE_X37Y114        FDRE                                         r  core/early_reg[680]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock c1 rise edge)        30.000    30.000 r  <hidden>
+    PS7_X0Y0             PS7                          0.000    30.000 r  system_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    31.088    system_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    31.179 r  system_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.770    32.949    ref100
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.873    29.076 r  mmcm/CLKOUT1
+                         net (fo=1, routed)           2.012    31.088    c1
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    31.179 r  shadow_buf/O
+                         net (fo=1632, routed)        1.648    32.827    core/shadow_clk
+    SLICE_X37Y114        FDRE                                         r  core/early_reg[680]/C
+                         clock pessimism              0.147    32.974    <hidden>
+                         clock uncertainty           -0.098    32.875    <hidden>
+    SLICE_X37Y114        FDRE (Setup_fdre_C_D)       -0.239    32.636    core/early_reg[680]
+  -------------------------------------------------------------------
+                         required time                         32.636    <hidden>
+                         arrival time                         -14.978    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 17.658    <hidden>
+
+
+
+

@@ -1,0 +1,151 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sat Dec 26 17:40:50 2026
+| Host         : [omitted]
+| Command      : report_utilization -hierarchical -file ./reports/hierarchy.rpt
+| Design       : pynq_mac
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------------------------+----------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                   Instance                   |                             Module                             | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------------------------+----------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| pynq_mac                                     |                                                          (top) |       5318 |       5264 |       0 |   54 | 5546 |      0 |      0 |          0 |
+|   (pynq_mac)                                 |                                                          (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   core                                       |                                                   acquire_core |       4856 |       4856 |       0 |    0 | 4692 |      0 |      0 |          0 |
+|     (core)                                   |                                                   acquire_core |       2088 |       2088 |       0 |    0 | 3033 |      0 |      0 |          0 |
+|     lanes                                    |                                               mac_puf_array_v4 |       2722 |       2722 |       0 |    0 | 1632 |      0 |      0 |          0 |
+|       gen_mac[0].u_mac                       |                                              mac_puf_top_v4__1 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[0].u_mac)                   |                                              mac_puf_top_v4__1 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                  shared_sum__1 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[10].u_mac                      |                                             mac_puf_top_v4__11 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[10].u_mac)                  |                                             mac_puf_top_v4__11 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__11 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[11].u_mac                      |                                             mac_puf_top_v4__12 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[11].u_mac)                  |                                             mac_puf_top_v4__12 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__12 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[12].u_mac                      |                                             mac_puf_top_v4__13 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[12].u_mac)                  |                                             mac_puf_top_v4__13 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__13 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[13].u_mac                      |                                             mac_puf_top_v4__14 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[13].u_mac)                  |                                             mac_puf_top_v4__14 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__14 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[14].u_mac                      |                                             mac_puf_top_v4__15 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[14].u_mac)                  |                                             mac_puf_top_v4__15 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__15 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[15].u_mac                      |                                             mac_puf_top_v4__16 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[15].u_mac)                  |                                             mac_puf_top_v4__16 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__16 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[16].u_mac                      |                                             mac_puf_top_v4__17 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[16].u_mac)                  |                                             mac_puf_top_v4__17 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__17 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[17].u_mac                      |                                             mac_puf_top_v4__18 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[17].u_mac)                  |                                             mac_puf_top_v4__18 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__18 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[18].u_mac                      |                                             mac_puf_top_v4__19 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[18].u_mac)                  |                                             mac_puf_top_v4__19 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__19 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[19].u_mac                      |                                             mac_puf_top_v4__20 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[19].u_mac)                  |                                             mac_puf_top_v4__20 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__20 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[1].u_mac                       |                                              mac_puf_top_v4__2 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[1].u_mac)                   |                                              mac_puf_top_v4__2 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                  shared_sum__2 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[20].u_mac                      |                                             mac_puf_top_v4__21 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[20].u_mac)                  |                                             mac_puf_top_v4__21 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__21 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[21].u_mac                      |                                             mac_puf_top_v4__22 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[21].u_mac)                  |                                             mac_puf_top_v4__22 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__22 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[22].u_mac                      |                                             mac_puf_top_v4__23 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[22].u_mac)                  |                                             mac_puf_top_v4__23 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__23 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[23].u_mac                      |                                             mac_puf_top_v4__24 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[23].u_mac)                  |                                             mac_puf_top_v4__24 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__24 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[24].u_mac                      |                                             mac_puf_top_v4__25 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[24].u_mac)                  |                                             mac_puf_top_v4__25 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__25 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[25].u_mac                      |                                             mac_puf_top_v4__26 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[25].u_mac)                  |                                             mac_puf_top_v4__26 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__26 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[26].u_mac                      |                                             mac_puf_top_v4__27 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[26].u_mac)                  |                                             mac_puf_top_v4__27 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__27 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[27].u_mac                      |                                             mac_puf_top_v4__28 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[27].u_mac)                  |                                             mac_puf_top_v4__28 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__28 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[28].u_mac                      |                                             mac_puf_top_v4__29 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[28].u_mac)                  |                                             mac_puf_top_v4__29 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__29 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[29].u_mac                      |                                             mac_puf_top_v4__30 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[29].u_mac)                  |                                             mac_puf_top_v4__30 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__30 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[2].u_mac                       |                                              mac_puf_top_v4__3 |         87 |         87 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[2].u_mac)                   |                                              mac_puf_top_v4__3 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                  shared_sum__3 |         86 |         86 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[30].u_mac                      |                                             mac_puf_top_v4__31 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[30].u_mac)                  |                                             mac_puf_top_v4__31 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__31 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[31].u_mac                      |                                                 mac_puf_top_v4 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[31].u_mac)                  |                                                 mac_puf_top_v4 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                     shared_sum |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[3].u_mac                       |                                              mac_puf_top_v4__4 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[3].u_mac)                   |                                              mac_puf_top_v4__4 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                  shared_sum__4 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[4].u_mac                       |                                              mac_puf_top_v4__5 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[4].u_mac)                   |                                              mac_puf_top_v4__5 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                  shared_sum__5 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[5].u_mac                       |                                              mac_puf_top_v4__6 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[5].u_mac)                   |                                              mac_puf_top_v4__6 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                  shared_sum__6 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[6].u_mac                       |                                              mac_puf_top_v4__7 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[6].u_mac)                   |                                              mac_puf_top_v4__7 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                  shared_sum__7 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[7].u_mac                       |                                              mac_puf_top_v4__8 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[7].u_mac)                   |                                              mac_puf_top_v4__8 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                  shared_sum__8 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[8].u_mac                       |                                              mac_puf_top_v4__9 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[8].u_mac)                   |                                              mac_puf_top_v4__9 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                  shared_sum__9 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gen_mac[9].u_mac                       |                                             mac_puf_top_v4__10 |         85 |         85 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         (gen_mac[9].u_mac)                   |                                             mac_puf_top_v4__10 |          1 |          1 |       0 |    0 |   51 |      0 |      0 |          0 |
+|         arithmetic                           |                                                 shared_sum__10 |         84 |         84 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   system_i                                   |                                                         system |        463 |        409 |       0 |   54 |  854 |      0 |      0 |          0 |
+|     lite                                     |                                                  system_lite_0 |        349 |        296 |       0 |   53 |  438 |      0 |      0 |          0 |
+|       inst                                   |          axi_protocol_converter_v2_1_38_axi_protocol_converter |        349 |        296 |       0 |   53 |  438 |      0 |      0 |          0 |
+|         gen_axilite.gen_b2s_conv.axilite_b2s |                             axi_protocol_converter_v2_1_38_b2s |        349 |        296 |       0 |   53 |  438 |      0 |      0 |          0 |
+|           WR.aw_channel_0                    |                  axi_protocol_converter_v2_1_38_b2s_aw_channel |         96 |         96 |       0 |    0 |   78 |      0 |      0 |          0 |
+|             cmd_translator_0                 |              axi_protocol_converter_v2_1_38_b2s_cmd_translator |         92 |         92 |       0 |    0 |   60 |      0 |      0 |          0 |
+|               wrap_cmd_0                     |                    axi_protocol_converter_v2_1_38_b2s_wrap_cmd |         58 |         58 |       0 |    0 |   37 |      0 |      0 |          0 |
+|           RD.ar_channel_0                    |                  axi_protocol_converter_v2_1_38_b2s_ar_channel |         97 |         97 |       0 |    0 |   74 |      0 |      0 |          0 |
+|             cmd_translator_0                 |           axi_protocol_converter_v2_1_38_b2s_cmd_translator__1 |         92 |         92 |       0 |    0 |   60 |      0 |      0 |          0 |
+|               wrap_cmd_0                     |                 axi_protocol_converter_v2_1_38_b2s_wrap_cmd__1 |         58 |         58 |       0 |    0 |   37 |      0 |      0 |          0 |
+|           RD.r_channel_0                     |                   axi_protocol_converter_v2_1_38_b2s_r_channel |         59 |         14 |       0 |   45 |   24 |      0 |      0 |          0 |
+|           SI_REG                             |                  axi_register_slice_v2_1_37_axi_register_slice |         72 |         72 |       0 |    0 |  246 |      0 |      0 |          0 |
+|             r.r_pipe                         | axi_register_slice_v2_1_37_axic_register_slice__parameterized2 |         26 |         26 |       0 |    0 |   94 |      0 |      0 |          0 |
+|             ar.ar_pipe                       |                 axi_register_slice_v2_1_37_axic_register_slice |         18 |         18 |       0 |    0 |   62 |      0 |      0 |          0 |
+|             aw.aw_pipe                       |              axi_register_slice_v2_1_37_axic_register_slice__1 |         18 |         18 |       0 |    0 |   62 |      0 |      0 |          0 |
+|     mac_io                                   |                                                system_mac_io_0 |         99 |         99 |       0 |    0 |  383 |      0 |      0 |          0 |
+|       U0                                     |                                                       axi_gpio |         99 |         99 |       0 |    0 |  383 |      0 |      0 |          0 |
+|         gpio_core_1                          |                                                      GPIO_Core |         67 |         67 |       0 |    0 |  290 |      0 |      0 |          0 |
+|           (gpio_core_1)                      |                                                      GPIO_Core |         67 |         67 |       0 |    0 |  162 |      0 |      0 |          0 |
+|           Dual.INPUT_DOUBLE_REGS5            |                                           xpm_cdc_array_single |          0 |          0 |       0 |    0 |  128 |      0 |      0 |          0 |
+|         AXI_LITE_IPIF_I                      |                                                  axi_lite_ipif |         30 |         30 |       0 |    0 |   58 |      0 |      0 |          0 |
+|           (I_SLAVE_ATTACHMENT)               |                                               slave_attachment |         21 |         21 |       0 |    0 |   52 |      0 |      0 |          0 |
++----------------------------------------------+----------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
