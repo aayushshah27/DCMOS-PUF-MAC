@@ -9,7 +9,7 @@ I reviewed the Jan32 release package and prepared the following additions under 
 3. A CSV and analysis handoff for Het, including the board/lane/phase/repeat hierarchy and the required ingestion checks.
 4. An evidence register and physical board run-log template.
 
-A clarification from the frozen schedule: the 71 positions are 70 distinct nominal phase settings (`0, -2, ... -138`) plus one return-to-zero control. The full movement is 69 decrement commands and 69 increment commands, 138 phase commands total. Adjacent recorded settings are two nominal MMCM steps apart (about 35.714 ps), while the nominal single-step resolution is 17.857 ps.
+The frozen schedule has 70 distinct settings and one return control. Each of the 69 downward intervals uses two single steps. The full RTL replay passed all 276 commands (138 decrements and 138 increments), with 276 modeled acknowledgements and a final position of zero. The nominal single step is 17.857 ps and the downward measurement spacing is 35.714 ps. Physical clock behavior still needs board verification.
 
 The Jan32 software-stub datasets remain clearly labelled as simulated. Their 227,200 rows validate acquisition and CSV handling only; they are not physical PUF measurements. The +0.025 ns hold margin and the initial-180-degree-only static timing scope are included as hardware bring-up watch items.
 

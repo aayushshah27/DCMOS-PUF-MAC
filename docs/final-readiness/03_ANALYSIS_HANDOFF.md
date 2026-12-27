@@ -15,7 +15,7 @@
 | Nominal single MMCM phase step | 17.857 ps |
 | Nominal interval between adjacent measured settings | 2 steps = 35.714 ps |
 
-The frozen schedule is `0, -2, -4, ..., -138, 0`. There are 70 distinct nominal settings including the starting zero position and 69 downward transitions to -138; the final zero is a return control. The controller makes 69 decrement and 69 increment operations, 138 phase commands total.
+The frozen schedule `0, -2, -4, ..., -138, 0` has 69 downward measurement intervals. Each uses two single-step commands. The 138 decrements and 138 return increments require [276 phase commands](verification/rtl_steps.csv). The CSV still contains 71 positions, including the final control. Use `phase_index` to distinguish the two zero positions. No intermediate return samples are collected.
 
 ## 2. Source separation
 

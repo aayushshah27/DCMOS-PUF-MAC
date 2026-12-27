@@ -35,7 +35,7 @@ Aayush's responsibilities are:
 | Expected rows per board | 32 x 71 x 20 = 45,440 |
 | Five-board expected rows | 227,200 |
 
-The frozen `steps` schedule is `0, -2, -4, ..., -138, 0` in nominal MMCM step-count units. It has 71 entries. The downward excursion contains 69 decrement commands; returning from -138 to zero requires 69 increment commands. Therefore, the full sweep requires **138 phase commands total**, not 138 commands in each direction. Adjacent measurement positions are separated by two nominal MMCM steps, or approximately 35.714 ps. The 17.857 ps figure is the nominal single-step resolution, not the spacing between adjacent recorded positions.
+The frozen schedule `0, -2, -4, ..., -138, 0` has 70 distinct settings and a final return control. Each of the 69 downward intervals requires two one-step commands, for 138 decrements. Returning directly from -138 to zero requires 138 increments. That gives **276 phase commands per complete sweep**. One nominal step is 17.857 ps. Consecutive downward measurements are 35.714 ps apart.
 
 The nominal phase/offset columns are calculated from acknowledged MMCM position. They are not independent measurements of the physical clock edge or skew.
 
@@ -92,17 +92,17 @@ The script is expected to program the frozen image, initialize the overlay, chec
 
 ### Stage C â€” phase controller sanity
 
-Before a complete acquisition, verify the controller using the supported interface and runbook procedure:
+The Stage B command runs the entire acquisition. Check the following during that run. If the team separately performs a `0 -> -1 -> 0` test, record it separately in the run log and exclude those two commands from the sweep count.
 
 - [ ] Initial position reports zero.
-- [ ] One decrement is acknowledged and position becomes -1.
-- [ ] One increment is acknowledged and position returns to zero.
-- [ ] The full programmed sweep schedule can execute: 69 decrements to -138, then 69 increments to zero.
+- [ ] The first measured move from 0 to -2 succeeds through two acknowledged decrements.
+- [ ] The last downward measurement is at -138.
+- [ ] The full excursion completes with 138 decrements and 138 increments (276 commands total).
 - [ ] Every accepted command receives the matching acknowledgement tag.
-- [ ] The controller reports no lock/fault status.
+- [ ] The controller reports no fault. Record any independent lock observation separately.
 - [ ] Return-to-zero position readback succeeds.
 
-The full frozen acquisition script itself uses the specified schedule `0, -2, ..., -138, 0`, with two single-step MMCM increments between adjacent measured settings. The 69+69 command count above describes the total phase movement from zero to -138 and back; it does not mean 138 measurements in each direction.
+The [functional replay](verification/README.md) records [all 276 modeled acknowledgements](verification/rtl_steps.csv). On hardware, the driver checks every acknowledgement but saves requested and acknowledged positions only at measurement points. The CSV does not directly measure MMCM lock or physical phase. [Download the verification evidence](Jan32-readiness-evidence.zip).
 
 **Pass:** full sweep reaches -138 and returns to zero, with acknowledgements and no fault.
 
@@ -129,7 +129,7 @@ A valid disagreement at an earlier phase is an experimental observation and shou
 
 ### Stage E â€” complete acquisition and CSV check
 
-Run the single-command acquisition exactly as supplied. Do not run multiple clients against the same AXI GPIO.
+Validate the run started in Stage B. Do not run multiple clients against the same AXI GPIO.
 
 Expected per-board result:
 

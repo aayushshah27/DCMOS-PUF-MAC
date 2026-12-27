@@ -1,6 +1,6 @@
 # Draft Paper Contribution: MAC Architecture and FPGA Implementation
 
-> **Editorial status:** Draft for team integration. Numeric claims below are tied to the Jan32 release reports or team-provided verification summary. The 39,236-check figure must be linked to its detailed test log/table before publication. No physical PUF result is claimed in this section.
+> **Editorial status:** Draft for team integration. The verification section links to the historical simulation log excerpts and full Jan32 controller replay. Physical PUF measurements remain pending.
 
 ## 3. MAC Architecture and Shared-Datapath Implementation
 
@@ -53,7 +53,7 @@ For the configured nominal 1 GHz VCO, the 7-series MMCM fine phase increment is 
 \approx 17.857\ \mathrm{ps}.
 \]
 
-The Jan32 acquisition schedule contains 70 distinct nominal phase settings, from the initial position through the -138-step position, followed by a return-to-zero control position. Adjacent measurement settings are separated by two nominal MMCM steps, corresponding to approximately 35.714 ps of nominal setting change. Thus, 17.857 ps is the nominal single-step resolution, while 35.714 ps is the nominal spacing between adjacent sweep measurements.
+The Jan32 schedule has 70 distinct nominal settings and a final return control. Each of 69 downward intervals spans two nominal 17.857 ps steps, so the downward measurement spacing is 35.714 ps. The controller issues 138 decrements to reach -138 and 138 increments to return to zero, for 276 phase commands per sweep.
 
 The acquisition software records requested and acknowledged MMCM step positions. The derived phase and offset columns represent nominal settings calculated from those acknowledgements; they are not independent measurements of the physical clock edge, skew, or phase accuracy.
 
@@ -103,7 +103,9 @@ The design has been evaluated using RTL-level verification, software-stub acquis
 - **Software-stub evidence** supports the acquisition command sequence, file generation, data schema and validation path. The five archived stub datasets contain 227,200 rows in total, with zero disagreements because the stub returns matching main and shadow values by construction.
 - **Physical board evidence** is required to characterize actual device-dependent timing observations, repeatability and between-board differences.
 
-The project verification summary supplied by the team reports 39,236 checks with zero accumulator errors. Before publication, this statement should be accompanied by a traceable verification breakdown identifying the testbenches, check types, simulation logs and whether checks are unique assertions or repeated transaction comparisons. It should not be represented as a hardware measurement unless independently supported by board evidence.
+The [Jan32 functional RTL replay](verification/rtl_result.txt) exercised 94,070 GPIO transactions and 1,420 captures across 32 lanes. All [276 phase commands](verification/rtl_steps.csv) received modeled acknowledgements. The testbench supplied the MMCM handshake and lock signal. Physical clock behavior remains unverified.
+
+The [historical V4.1 breakdown](verification/E12-checks.csv) and [log excerpts](verification/E12-log-excerpts.txt) document 39,236 lane-transaction comparisons across 20 earlier simulations. The main accumulator had zero errors. The simulations also recorded 1,753 main/shadow disagreements and 20,137 raw flag errors, with zero registered readout errors. The historical total excludes the Jan32 replay.
 
 ### 3.7 Experimental Limitations
 
@@ -115,7 +117,7 @@ Placement and routing can affect path delay and must be treated as implementatio
 
 ## Claims checklist before paper submission
 
-- [ ] Attach the detailed source for the 39,236-check count.
+- [x] Attach the [detailed sources for the 39,236 lane checks](verification/README.md#e12-historical-evidence-for-the-paper).
 - [ ] Cite the exact Vivado reports for utilization, shared nets, setup and hold timing, and route-lock evidence.
 - [ ] Keep the 227,200 stub rows explicitly labelled as simulated/software-stub data.
 - [ ] Add physical board results only after successful hardware runs and CSV validation.
