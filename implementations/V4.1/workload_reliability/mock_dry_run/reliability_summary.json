@@ -1,0 +1,175 @@
+{
+  "source": "MOCK_ONLY",
+  "conditions": [
+    {
+      "condition": "idle_0pct",
+      "duty_cycle_pct": 0.0,
+      "rows": 5120,
+      "trials": 5,
+      "arithmetic_integrity_pct": 100.0,
+      "compare_valid_coverage_pct": 100.0,
+      "shadow_mismatch_rate_pct": 0.0977,
+      "per_lane_reliability_24bit_pct": 99.9854,
+      "per_lane_reliability_24bit_std": 0.0089,
+      "per_lane_flag_reliability_pct": 99.7266,
+      "pairwise_lane_reliability_pct": 99.7005,
+      "pairwise_lane_reliability_std": 0.1876,
+      "mean_temp_c": null,
+      "max_temp_c": null,
+      "lane_arithmetic_integrity_pct": {
+        "lane_0": 100.0,
+        "lane_1": 100.0,
+        "lane_2": 100.0,
+        "lane_3": 100.0
+      },
+      "lane_shadow_mismatch_rate_pct": {
+        "lane_0": 0.0781,
+        "lane_1": 0.0781,
+        "lane_2": 0.2344,
+        "lane_3": 0.0
+      },
+      "lane_reliability_24bit_pct": {
+        "lane_0": 99.987,
+        "lane_1": 99.9967,
+        "lane_2": 99.9577,
+        "lane_3": 100.0
+      }
+    },
+    {
+      "condition": "duty_25pct",
+      "duty_cycle_pct": 25.0,
+      "rows": 5120,
+      "trials": 5,
+      "arithmetic_integrity_pct": 100.0,
+      "compare_valid_coverage_pct": 100.0,
+      "shadow_mismatch_rate_pct": 3.6914,
+      "per_lane_reliability_24bit_pct": 99.7974,
+      "per_lane_reliability_24bit_std": 0.0266,
+      "per_lane_flag_reliability_pct": 96.0156,
+      "pairwise_lane_reliability_pct": 96.0807,
+      "pairwise_lane_reliability_std": 0.5237,
+      "mean_temp_c": null,
+      "max_temp_c": null,
+      "lane_arithmetic_integrity_pct": {
+        "lane_0": 100.0,
+        "lane_1": 100.0,
+        "lane_2": 100.0,
+        "lane_3": 100.0
+      },
+      "lane_shadow_mismatch_rate_pct": {
+        "lane_0": 2.8125,
+        "lane_1": 3.3594,
+        "lane_2": 4.6094,
+        "lane_3": 3.9844
+      },
+      "lane_reliability_24bit_pct": {
+        "lane_0": 99.8372,
+        "lane_1": 99.821,
+        "lane_2": 99.7266,
+        "lane_3": 99.8047
+      }
+    },
+    {
+      "condition": "duty_50pct",
+      "duty_cycle_pct": 50.0,
+      "rows": 5120,
+      "trials": 5,
+      "arithmetic_integrity_pct": 100.0,
+      "compare_valid_coverage_pct": 100.0,
+      "shadow_mismatch_rate_pct": 6.9922,
+      "per_lane_reliability_24bit_pct": 99.6281,
+      "per_lane_reliability_24bit_std": 0.0291,
+      "per_lane_flag_reliability_pct": 92.793,
+      "pairwise_lane_reliability_pct": 93.75,
+      "pairwise_lane_reliability_std": 0.5967,
+      "mean_temp_c": null,
+      "max_temp_c": null,
+      "lane_arithmetic_integrity_pct": {
+        "lane_0": 100.0,
+        "lane_1": 100.0,
+        "lane_2": 100.0,
+        "lane_3": 100.0
+      },
+      "lane_shadow_mismatch_rate_pct": {
+        "lane_0": 6.0938,
+        "lane_1": 5.7812,
+        "lane_2": 7.4219,
+        "lane_3": 8.6719
+      },
+      "lane_reliability_24bit_pct": {
+        "lane_0": 99.6777,
+        "lane_1": 99.6973,
+        "lane_2": 99.5671,
+        "lane_3": 99.5703
+      }
+    },
+    {
+      "condition": "duty_75pct",
+      "duty_cycle_pct": 75.0,
+      "rows": 5120,
+      "trials": 5,
+      "arithmetic_integrity_pct": 100.0,
+      "compare_valid_coverage_pct": 100.0,
+      "shadow_mismatch_rate_pct": 11.5234,
+      "per_lane_reliability_24bit_pct": 99.4076,
+      "per_lane_reliability_24bit_std": 0.0627,
+      "per_lane_flag_reliability_pct": 88.2617,
+      "pairwise_lane_reliability_pct": 89.7526,
+      "pairwise_lane_reliability_std": 1.3869,
+      "mean_temp_c": null,
+      "max_temp_c": null,
+      "lane_arithmetic_integrity_pct": {
+        "lane_0": 100.0,
+        "lane_1": 100.0,
+        "lane_2": 100.0,
+        "lane_3": 100.0
+      },
+      "lane_shadow_mismatch_rate_pct": {
+        "lane_0": 8.9844,
+        "lane_1": 10.625,
+        "lane_2": 12.2656,
+        "lane_3": 14.2188
+      },
+      "lane_reliability_24bit_pct": {
+        "lane_0": 99.541,
+        "lane_1": 99.4434,
+        "lane_2": 99.3424,
+        "lane_3": 99.3034
+      }
+    },
+    {
+      "condition": "sustained_100pct",
+      "duty_cycle_pct": 100.0,
+      "rows": 5120,
+      "trials": 5,
+      "arithmetic_integrity_pct": 100.0,
+      "compare_valid_coverage_pct": 100.0,
+      "shadow_mismatch_rate_pct": 16.9922,
+      "per_lane_reliability_24bit_pct": 99.1219,
+      "per_lane_reliability_24bit_std": 0.0381,
+      "per_lane_flag_reliability_pct": 82.8711,
+      "pairwise_lane_reliability_pct": 85.7812,
+      "pairwise_lane_reliability_std": 1.3426,
+      "mean_temp_c": null,
+      "max_temp_c": null,
+      "lane_arithmetic_integrity_pct": {
+        "lane_0": 100.0,
+        "lane_1": 100.0,
+        "lane_2": 100.0,
+        "lane_3": 100.0
+      },
+      "lane_shadow_mismatch_rate_pct": {
+        "lane_0": 11.4844,
+        "lane_1": 15.3906,
+        "lane_2": 19.8438,
+        "lane_3": 21.25
+      },
+      "lane_reliability_24bit_pct": {
+        "lane_0": 99.4238,
+        "lane_1": 99.1992,
+        "lane_2": 98.9258,
+        "lane_3": 98.9388
+      }
+    }
+  ]
+}

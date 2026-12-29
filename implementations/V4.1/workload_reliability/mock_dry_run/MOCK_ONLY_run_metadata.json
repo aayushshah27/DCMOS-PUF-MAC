@@ -1,0 +1,55 @@
+{
+  "source": "MOCK_ONLY",
+  "board_id": "MOCK_BOARD",
+  "bitstream_path": "C:\\Users\\srudr\\Downloads\\DCMOS_PUF_MAC\\implementations\\V4.1\\release\\mac_v41.bit",
+  "bitstream_sha256": "434eb85fc3f3ea3fae443c0a5ff8cd227431721ada8a1779b1a04c53802942f6",
+  "mode": "duty-cycle",
+  "duty_cycles": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "pwm_period_sec": 10.0,
+  "workers": 12,
+  "soak_sec": 0.0,
+  "cooldown_sec": 0.0,
+  "trials": 5,
+  "num_ops": 256,
+  "seed": 41,
+  "started_utc": "2026-12-29T16:37:34.973838+00:00",
+  "conditions": [
+    {
+      "condition": "idle_0pct",
+      "duty_cycle_pct": 0.0,
+      "csv_file": "MOCK_ONLY_raw_idle_0pct.csv",
+      "rows": 5120
+    },
+    {
+      "condition": "duty_25pct",
+      "duty_cycle_pct": 25.0,
+      "csv_file": "MOCK_ONLY_raw_duty_25pct.csv",
+      "rows": 5120
+    },
+    {
+      "condition": "duty_50pct",
+      "duty_cycle_pct": 50.0,
+      "csv_file": "MOCK_ONLY_raw_duty_50pct.csv",
+      "rows": 5120
+    },
+    {
+      "condition": "duty_75pct",
+      "duty_cycle_pct": 75.0,
+      "csv_file": "MOCK_ONLY_raw_duty_75pct.csv",
+      "rows": 5120
+    },
+    {
+      "condition": "sustained_100pct",
+      "duty_cycle_pct": 100.0,
+      "csv_file": "MOCK_ONLY_raw_sustained_100pct.csv",
+      "rows": 5120
+    }
+  ],
+  "finished_utc": "2026-12-29T16:37:35.368736+00:00"
+}
